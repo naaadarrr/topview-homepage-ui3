@@ -189,7 +189,7 @@ export default function SeedancePromoFloor() {
         {/* Desktop: side-by-side | Mobile: stacked */}
         <div className="grid grid-cols-1 lg:grid-cols-[340px_1fr] xl:grid-cols-[380px_1fr]">
           {/* ── Left: promo card ───────────────────────────────────── */}
-          <div className="flex flex-col justify-start gap-5 p-6 md:p-8 lg:p-10 h-full">
+          <div className="flex flex-col justify-start gap-4 p-6 md:p-6 lg:p-8 h-full">
             {/* Title */}
             <h2 className="font-['Outfit',sans-serif] font-semibold text-[28px] md:text-[36px] leading-[1.15] tracking-tight">
               <span
@@ -209,7 +209,7 @@ export default function SeedancePromoFloor() {
             </p>
 
             {/* Countdown */}
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-1.5">
               <div className="flex items-center gap-1.5 text-white/50 text-[12px] font-['Outfit',sans-serif]">
                 <svg
                   width="14"
@@ -238,7 +238,7 @@ export default function SeedancePromoFloor() {
             </div>
 
             {/* Primary CTA */}
-            <Link href={CTA_HREF} className="mt-2">
+            <Link href={CTA_HREF} className="mt-1">
               <button
                 type="button"
                 className="relative w-full max-w-[260px] h-[44px] rounded-[8px] text-white text-[14px] font-['Outfit',sans-serif] font-bold cursor-pointer overflow-hidden group transition-all duration-200 active:scale-[0.98]"
@@ -264,8 +264,8 @@ export default function SeedancePromoFloor() {
           </div>
 
           {/* ── Right: waterfall/masonry grid ── */}
-          <div className="hidden md:block p-6 md:p-8 lg:p-10 pl-0">
-            <div className="relative w-full max-h-[1000px] overflow-hidden">
+          <div className="hidden md:block p-6 md:p-6 lg:p-8 pl-0">
+            <div className="relative w-full max-h-[600px] overflow-hidden">
               {/* CSS columns masonry */}
               <div className="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-2 [column-fill:_balance]">
                 {mosaicTiles.map((tile, idx) => (
@@ -276,7 +276,7 @@ export default function SeedancePromoFloor() {
               </div>
 
               {/* View All Overlay */}
-              <div className="absolute bottom-0 left-0 right-0 h-[200px] flex items-end justify-center pb-12 pointer-events-none z-40">
+              <div className="absolute bottom-0 left-0 right-0 h-[150px] flex items-end justify-center pb-8 pointer-events-none z-40">
                 <div
                   className="absolute inset-0 w-full h-full pointer-events-none"
                   style={{
@@ -290,7 +290,7 @@ export default function SeedancePromoFloor() {
 
           {/* ── Mobile: waterfall 2-col ──────────── */}
           <div className="md:hidden p-6 pt-0">
-            <div className="relative max-h-[400px] overflow-hidden">
+            <div className="relative max-h-[300px] overflow-hidden">
               <div className="columns-2 gap-2 [column-fill:_balance]">
                 {mosaicTiles.slice(0, 6).map((tile, idx) => (
                   <div key={idx} className="break-inside-avoid mb-2">
@@ -300,7 +300,7 @@ export default function SeedancePromoFloor() {
               </div>
 
               {/* View All Overlay — mobile */}
-              <div className="absolute bottom-0 left-0 right-0 h-[160px] flex items-end justify-center pb-8 pointer-events-none z-40">
+              <div className="absolute bottom-0 left-0 right-0 h-[120px] flex items-end justify-center pb-6 pointer-events-none z-40">
                 <div
                   className="absolute inset-0 w-full h-full pointer-events-none"
                   style={{
