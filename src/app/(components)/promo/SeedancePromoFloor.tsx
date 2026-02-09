@@ -57,19 +57,20 @@ function pad2(n: number) {
 function CountdownBlock({ value, label }: { value: string; label: string }) {
   return (
     <div className="flex flex-col items-center">
-      <div className="w-[56px] h-[56px] md:w-[64px] md:h-[64px] rounded-[8px] border border-white/[0.03] bg-white/[0.04] flex items-center justify-center">
-        <span className="text-white/60 font-['Outfit',sans-serif] font-bold text-[28px] md:text-[32px] leading-none tabular-nums">
+      <div className="w-[48px] h-[48px] md:w-[56px] md:h-[56px] rounded-[8px] border border-white/[0.03] bg-white/[0.04] flex items-center justify-center">
+        {/* Smaller font: was 28/32, now 22/26 */}
+        <span className="text-white/60 font-['Outfit',sans-serif] font-semibold text-[22px] md:text-[26px] leading-none tabular-nums">
           {value}
         </span>
       </div>
-      <span className="text-white/40 text-[11px] font-['Outfit',sans-serif] mt-1.5 uppercase tracking-wider">
+      <span className="text-white/40 text-[10px] font-['Outfit',sans-serif] mt-1 uppercase tracking-wider">
         {label}
       </span>
     </div>
   );
 }
 
-/** Mosaic tile */
+/** Mosaic tile — uniform aspect-video tiles, no row-span-2 */
 function MosaicTile({
   src,
   className,
@@ -78,7 +79,7 @@ function MosaicTile({
   className?: string;
 }) {
   return (
-    <div className={`relative group overflow-hidden rounded-[6px] ${className ?? ""}`}>
+    <div className={`relative group overflow-hidden rounded-[8px] ${className ?? ""}`}>
       <img
         src={src}
         alt=""
@@ -94,7 +95,7 @@ function MosaicTile({
          <div className="absolute bottom-[8px] left-[8px] right-[8px] z-20 flex justify-center">
             <button
               type="button"
-              className="w-full h-[28px] rounded-[999px] bg-white text-black text-[10px] md:text-[11px] font-medium flex items-center justify-center cursor-pointer shadow-sm transition-transform duration-200 active:scale-[0.98]"
+              className="w-full h-[28px] rounded-[999px] bg-white text-black text-[11px] font-medium flex items-center justify-center cursor-pointer shadow-sm transition-transform duration-200 active:scale-[0.98]"
             >
               Use Template
             </button>
@@ -152,27 +153,23 @@ export default function SeedancePromoFloor() {
   return (
     <section className="w-full px-4 md:px-8 py-0 relative z-10">
       {/* 
-        Outer background glow — radial gradient behind the entire module
-        Mimics the Hero section's ambient glow from image 2
+        Single unified background for the whole module (left + right).
+        Made the gradient more prominent so it's actually visible:
+        - Stronger blue glow from top-left corner
+        - Subtle purple accent from center
+        - Fades to near-black at edges
       */}
-      <div
-        className="absolute inset-0 -top-[200px] -bottom-[100px] -left-[100px] -right-[100px] pointer-events-none z-0"
-        style={{
-          background: "radial-gradient(ellipse 80% 60% at 30% 40%, rgba(54, 67, 255, 0.06) 0%, transparent 70%), radial-gradient(ellipse 60% 50% at 70% 60%, rgba(120, 129, 255, 0.04) 0%, transparent 60%)"
-        }}
-      />
-
       <div 
         className="relative w-full rounded-[16px] overflow-hidden"
         style={{
-          background: "radial-gradient(circle at top left, rgba(54, 67, 255, 0.08) 0%, rgba(17, 17, 19, 1) 40%, rgba(5, 5, 6, 1) 100%)"
+          background: "radial-gradient(ellipse 70% 70% at 15% 20%, rgba(54, 67, 255, 0.15) 0%, transparent 50%), radial-gradient(ellipse 50% 50% at 50% 50%, rgba(100, 110, 255, 0.06) 0%, transparent 60%), linear-gradient(135deg, rgba(20, 20, 30, 1) 0%, rgba(10, 10, 12, 1) 50%, rgba(5, 5, 6, 1) 100%)"
         }}
       >
         {/* Desktop: side-by-side | Mobile: stacked */}
         <div className="grid grid-cols-1 lg:grid-cols-[340px_1fr] xl:grid-cols-[380px_1fr]">
           {/* ── Left: promo card ───────────────────────────────────── */}
           <div className="flex flex-col justify-start gap-5 p-6 md:p-8 lg:p-10 h-full">
-            {/* Title — font-semibold (600) unified with all headings */}
+            {/* Title */}
             <h2 className="font-['Outfit',sans-serif] font-semibold text-[28px] md:text-[36px] leading-[1.15] tracking-tight">
               <span
                 className="bg-clip-text text-transparent"
@@ -242,43 +239,38 @@ export default function SeedancePromoFloor() {
             </Link>
           </div>
 
-          {/* ── Right: mosaic grid with overlay "View all" ── */}
+          {/* ── Right: mosaic grid ── */}
           <div className="hidden md:block p-6 md:p-8 lg:p-10 pl-0">
             {/* 
-              Removed max-h-[500px] constraint.
-              Using max-h-[1000px] matching TemplateSection collapsed height.
-              This ensures the first row tiles have enough room for hover CTA buttons.
+              Responsive columns matching TemplateSection breakpoints:
+              - md (768+): 2 columns
+              - lg (1024+): 3 columns  
+              - xl (1280+): 4 columns
+              No row-span-2 — all tiles are uniform aspect-video.
+              Two tiles use col-span-2 for wider "landscape" variety.
             */}
             <div className="relative w-full max-h-[1000px] overflow-hidden">
-              {/* Mosaic grid — auto height based on content */}
-              <div className="grid grid-cols-5 grid-rows-3 gap-2 w-full">
-                {/* Row 1 */}
-                <MosaicTile src={mosaicImages[0]} className="col-span-1 row-span-1" />
-                <MosaicTile src={mosaicImages[1]} className="col-span-1 row-span-1" />
-                <MosaicTile src={mosaicImages[2]} className="col-span-1 row-span-1" />
-                <MosaicTile src={mosaicImages[3]} className="col-span-1 row-span-1" />
-                <MosaicTile src={mosaicImages[4]} className="col-span-1 row-span-2" />
-
-                {/* Row 2 */}
-                <MosaicTile src={mosaicImages[5]} className="col-span-1 row-span-1" />
-                <MosaicTile src={mosaicImages[6]} className="col-span-1 row-span-2" />
-                <MosaicTile src={mosaicImages[7]} className="col-span-1 row-span-1" />
-                <MosaicTile src={mosaicImages[8]} className="col-span-1 row-span-1" />
-
-                {/* Row 3 */}
-                <MosaicTile src={mosaicImages[9]} className="col-span-1 row-span-1" />
-                <MosaicTile src={mosaicImages[10]} className="col-span-1 row-span-1" />
-                <MosaicTile src={mosaicImages[11]} className="col-span-1 row-span-1" />
-                <MosaicTile src={mosaicImages[12]} className="col-span-1 row-span-1" />
+              <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2 w-full">
+                <MosaicTile src={mosaicImages[0]} className="aspect-video" />
+                <MosaicTile src={mosaicImages[1]} className="aspect-video" />
+                <MosaicTile src={mosaicImages[2]} className="aspect-video" />
+                <MosaicTile src={mosaicImages[3]} className="aspect-video" />
+                <MosaicTile src={mosaicImages[4]} className="aspect-video col-span-2" />
+                <MosaicTile src={mosaicImages[5]} className="aspect-video" />
+                <MosaicTile src={mosaicImages[6]} className="aspect-video" />
+                <MosaicTile src={mosaicImages[7]} className="aspect-video" />
+                <MosaicTile src={mosaicImages[8]} className="aspect-video" />
+                <MosaicTile src={mosaicImages[9]} className="aspect-video col-span-2" />
+                <MosaicTile src={mosaicImages[10]} className="aspect-video" />
+                <MosaicTile src={mosaicImages[11]} className="aspect-video" />
               </div>
 
-              {/* View All Overlay — exact same pattern as TemplateSection */}
+              {/* View All Overlay */}
               <div className="absolute bottom-0 left-0 right-0 h-[200px] flex items-end justify-center pb-12 pointer-events-none z-20">
-                {/* Gradient mask */}
                 <div
                   className="absolute inset-0 w-full h-full pointer-events-none"
                   style={{
-                    background: "linear-gradient(180deg, rgba(0, 0, 0, 0.00) 0%, rgba(5, 5, 6, 1) 99%)"
+                    background: "linear-gradient(180deg, transparent 0%, rgba(10, 10, 12, 1) 99%)"
                   }}
                 />
                 <ViewAllButton />
@@ -301,7 +293,7 @@ export default function SeedancePromoFloor() {
                 <div
                   className="absolute inset-0 w-full h-full pointer-events-none"
                   style={{
-                    background: "linear-gradient(180deg, rgba(0, 0, 0, 0.00) 0%, rgba(5, 5, 6, 1) 99%)"
+                    background: "linear-gradient(180deg, transparent 0%, rgba(10, 10, 12, 1) 99%)"
                   }}
                 />
                 <ViewAllButton />
