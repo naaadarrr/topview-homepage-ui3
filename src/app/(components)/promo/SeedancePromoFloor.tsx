@@ -58,7 +58,6 @@ function CountdownBlock({ value, label }: { value: string; label: string }) {
   return (
     <div className="flex flex-col items-center">
       <div className="w-[56px] h-[56px] md:w-[64px] md:h-[64px] rounded-[8px] border border-white/[0.03] bg-white/[0.04] flex items-center justify-center">
-        {/* Dimmed countdown numbers */}
         <span className="text-white/60 font-['Outfit',sans-serif] font-bold text-[28px] md:text-[32px] leading-none tabular-nums">
           {value}
         </span>
@@ -152,8 +151,19 @@ export default function SeedancePromoFloor() {
 
   return (
     <section className="w-full px-4 md:px-8 py-0 relative z-10">
+      {/* 
+        Outer background glow — radial gradient behind the entire module
+        Mimics the Hero section's ambient glow from image 2
+      */}
+      <div
+        className="absolute inset-0 -top-[200px] -bottom-[100px] -left-[100px] -right-[100px] pointer-events-none z-0"
+        style={{
+          background: "radial-gradient(ellipse 80% 60% at 30% 40%, rgba(54, 67, 255, 0.06) 0%, transparent 70%), radial-gradient(ellipse 60% 50% at 70% 60%, rgba(120, 129, 255, 0.04) 0%, transparent 60%)"
+        }}
+      />
+
       <div 
-        className="w-full rounded-[16px] overflow-hidden"
+        className="relative w-full rounded-[16px] overflow-hidden"
         style={{
           background: "radial-gradient(circle at top left, rgba(54, 67, 255, 0.08) 0%, rgba(17, 17, 19, 1) 40%, rgba(5, 5, 6, 1) 100%)"
         }}
@@ -162,8 +172,8 @@ export default function SeedancePromoFloor() {
         <div className="grid grid-cols-1 lg:grid-cols-[340px_1fr] xl:grid-cols-[380px_1fr]">
           {/* ── Left: promo card ───────────────────────────────────── */}
           <div className="flex flex-col justify-start gap-5 p-6 md:p-8 lg:p-10 h-full">
-            {/* Title — "Seedance 2.0" highlighted with gradient */}
-            <h2 className="font-['Outfit',sans-serif] font-extrabold text-[28px] md:text-[36px] leading-[1.15] tracking-tight">
+            {/* Title — font-semibold (600) unified with all headings */}
+            <h2 className="font-['Outfit',sans-serif] font-semibold text-[28px] md:text-[36px] leading-[1.15] tracking-tight">
               <span
                 className="bg-clip-text text-transparent"
                 style={{
@@ -232,12 +242,16 @@ export default function SeedancePromoFloor() {
             </Link>
           </div>
 
-          {/* ── Right: mosaic grid with overlay "View all" (matching TemplateSection pattern) ── */}
+          {/* ── Right: mosaic grid with overlay "View all" ── */}
           <div className="hidden md:block p-6 md:p-8 lg:p-10 pl-0">
-            {/* Height-constrained container with overflow hidden + absolute overlay */}
-            <div className="relative w-full max-h-[500px] overflow-hidden">
-              {/* Mosaic grid */}
-              <div className="grid grid-cols-5 grid-rows-3 gap-2 w-full min-h-[500px]">
+            {/* 
+              Removed max-h-[500px] constraint.
+              Using max-h-[1000px] matching TemplateSection collapsed height.
+              This ensures the first row tiles have enough room for hover CTA buttons.
+            */}
+            <div className="relative w-full max-h-[1000px] overflow-hidden">
+              {/* Mosaic grid — auto height based on content */}
+              <div className="grid grid-cols-5 grid-rows-3 gap-2 w-full">
                 {/* Row 1 */}
                 <MosaicTile src={mosaicImages[0]} className="col-span-1 row-span-1" />
                 <MosaicTile src={mosaicImages[1]} className="col-span-1 row-span-1" />
@@ -260,7 +274,7 @@ export default function SeedancePromoFloor() {
 
               {/* View All Overlay — exact same pattern as TemplateSection */}
               <div className="absolute bottom-0 left-0 right-0 h-[200px] flex items-end justify-center pb-12 pointer-events-none z-20">
-                {/* Gradient mask: transparent -> module background */}
+                {/* Gradient mask */}
                 <div
                   className="absolute inset-0 w-full h-full pointer-events-none"
                   style={{

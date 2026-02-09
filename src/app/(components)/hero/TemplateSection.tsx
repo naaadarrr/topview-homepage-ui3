@@ -118,7 +118,7 @@ export default function TemplateSection({
     <section className="w-full flex flex-col items-center py-0 gap-4 overflow-hidden px-8">
       {/* Header */}
       <div className="flex flex-col items-center gap-1 w-full">
-        <h2 className="text-[36px] font-['Outfit',sans-serif] font-extrabold text-white text-center">
+        <h2 className="text-[36px] font-['Outfit',sans-serif] font-semibold text-white text-center">
           {title}
         </h2>
         {description && (
