@@ -178,7 +178,7 @@ export default function SeedancePromoFloor() {
         If "背景色" refers to page bg (#000), then to-black works.
       */}
       <div 
-        className="relative w-full rounded-[16px] overflow-hidden border border-white/[0.03]"
+        className="relative w-full rounded-[16px] overflow-hidden"
         style={{
           background: "linear-gradient(135deg, #232326 0%, rgba(0,0,0,0) 100%)"
         }}
