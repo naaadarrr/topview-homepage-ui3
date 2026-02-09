@@ -9,23 +9,24 @@ const PROMO_END_ISO = "2026-02-21T07:59:59Z"; // equivalent to 2026-02-20 23:59:
 
 const CTA_HREF = "/make/ai-video-generator";
 
-// Placeholder mosaic images (will be replaced with real Seedance assets later)
-const mosaicImages = [
-  "/templates/template-0.png",
-  "/templates/template-1.png",
-  "/templates/template-2.png",
-  "/templates/template-3.png",
-  "/templates/template-4.png",
-  "/templates/template-5.png",
-  "/templates/template-6.png",
-  "/templates/template-7.png",
-  "/templates/template-8.png",
-  "/templates/template-9.png",
-  "/templates/template-10.png",
-  "/templates/template-11.png",
-  "/templates/template-12.png",
-  "/templates/template-13.png",
-  "/templates/template-14.png",
+// Placeholder mosaic tiles — varied aspect ratios for waterfall layout
+// (Matches the format used in TemplateSection's defaultTemplates)
+const mosaicTiles = [
+  { image: "/templates/template-0.png", aspect: "aspect-[360/556]" },
+  { image: "/templates/template-1.png", aspect: "aspect-[360/494]" },
+  { image: "/templates/template-2.png", aspect: "aspect-[360/274]" },
+  { image: "/templates/template-3.png", aspect: "aspect-[360/494]" },
+  { image: "/templates/template-4.png", aspect: "aspect-[360/493]" },
+  { image: "/templates/template-5.png", aspect: "aspect-[360/494]" },
+  { image: "/templates/template-6.png", aspect: "aspect-[360/279]" },
+  { image: "/templates/template-7.png", aspect: "aspect-[360/278]" },
+  { image: "/templates/template-8.png", aspect: "aspect-[360/494]" },
+  { image: "/templates/template-9.png", aspect: "aspect-[360/208]" },
+  { image: "/templates/template-10.png", aspect: "aspect-[360/494]" },
+  { image: "/templates/template-11.png", aspect: "aspect-[360/563]" },
+  { image: "/templates/template-12.png", aspect: "aspect-[360/494]" },
+  { image: "/templates/template-13.png", aspect: "aspect-[360/494]" },
+  { image: "/templates/template-14.png", aspect: "aspect-[360/492]" },
 ];
 
 // ─── Countdown helpers ─────────────────────────────────────────────────────────
@@ -58,7 +59,6 @@ function CountdownBlock({ value, label }: { value: string; label: string }) {
   return (
     <div className="flex flex-col items-center">
       <div className="w-[48px] h-[48px] md:w-[56px] md:h-[56px] rounded-[8px] border border-white/[0.03] bg-white/[0.04] flex items-center justify-center">
-        {/* Smaller font: was 28/32, now 22/26 */}
         <span className="text-white/60 font-['Outfit',sans-serif] font-semibold text-[22px] md:text-[26px] leading-none tabular-nums">
           {value}
         </span>
@@ -70,36 +70,38 @@ function CountdownBlock({ value, label }: { value: string; label: string }) {
   );
 }
 
-/** Mosaic tile — uniform aspect-video tiles, no row-span-2 */
+/** Mosaic tile — matches TemplateCard structure */
 function MosaicTile({
-  src,
-  className,
+  image,
+  aspect,
 }: {
-  src: string;
-  className?: string;
+  image: string;
+  aspect: string;
 }) {
   return (
-    <div className={`relative group overflow-hidden rounded-[8px] ${className ?? ""}`}>
-      <img
-        src={src}
-        alt=""
-        className="w-full h-full object-cover"
-        loading="lazy"
-      />
-      {/* Hover Overlay with "Use Template" CTA */}
-      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none group-hover:pointer-events-auto">
-         {/* Bottom gradient mask */}
-         <div className="absolute bottom-0 left-0 right-0 h-[64px] z-10 pointer-events-none bg-gradient-to-t from-black/60 to-transparent" />
-         
-         {/* CTA Button */}
-         <div className="absolute bottom-[8px] left-[8px] right-[8px] z-20 flex justify-center">
-            <button
-              type="button"
-              className="w-full h-[28px] rounded-[999px] bg-white text-black text-[11px] font-medium flex items-center justify-center cursor-pointer shadow-sm transition-transform duration-200 active:scale-[0.98]"
-            >
-              Use Template
-            </button>
-         </div>
+    <div className="relative group cursor-pointer rounded-[12px] flex flex-col overflow-hidden h-full bg-transparent">
+      {/* Image Frame */}
+      <div className={`relative w-full overflow-hidden ${aspect} rounded-[12px]`}>
+        <img
+          src={image}
+          alt=""
+          className="w-full h-full object-cover"
+          loading="lazy"
+        />
+
+        {/* Subtle overlay */}
+        <div className="absolute inset-0 bg-white/10 pointer-events-none rounded-[inherit]" />
+
+        {/* Hover: bottom gradient + CTA */}
+        <div className="absolute bottom-0 left-0 right-0 h-[64px] z-20 pointer-events-none bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 ease-out" />
+        <div className="absolute bottom-[12px] left-[12px] right-[12px] z-30 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-opacity duration-300 ease-out">
+          <button
+            type="button"
+            className="w-full h-[32px] rounded-[999px] bg-white text-black text-[12px] font-medium flex items-center justify-center cursor-pointer transition-all duration-200 hover:bg-[#E5E5E5] active:scale-[0.98]"
+          >
+            Use Template
+          </button>
+        </div>
       </div>
     </div>
   );
@@ -152,17 +154,11 @@ export default function SeedancePromoFloor() {
 
   return (
     <section className="w-full px-4 md:px-8 py-0 relative z-10">
-      {/* 
-        Single unified background for the whole module (left + right).
-        Made the gradient more prominent so it's actually visible:
-        - Stronger blue glow from top-left corner
-        - Subtle purple accent from center
-        - Fades to near-black at edges
-      */}
+      {/* Simple linear gradient: top-left to bottom-right */}
       <div 
         className="relative w-full rounded-[16px] overflow-hidden"
         style={{
-          background: "radial-gradient(ellipse 70% 70% at 15% 20%, rgba(54, 67, 255, 0.15) 0%, transparent 50%), radial-gradient(ellipse 50% 50% at 50% 50%, rgba(100, 110, 255, 0.06) 0%, transparent 60%), linear-gradient(135deg, rgba(20, 20, 30, 1) 0%, rgba(10, 10, 12, 1) 50%, rgba(5, 5, 6, 1) 100%)"
+          background: "linear-gradient(135deg, rgba(30, 30, 50, 1) 0%, rgba(12, 12, 16, 1) 50%, rgba(5, 5, 6, 1) 100%)"
         }}
       >
         {/* Desktop: side-by-side | Mobile: stacked */}
@@ -219,50 +215,31 @@ export default function SeedancePromoFloor() {
                 type="button"
                 className="relative w-full max-w-[260px] h-[44px] rounded-[8px] text-white text-[14px] font-['Outfit',sans-serif] font-bold cursor-pointer overflow-hidden group transition-all duration-200 active:scale-[0.98]"
               >
-                {/* Default Background */}
                 <div className="absolute inset-0 bg-[#3643ff] rounded-[8px] transition-opacity duration-300 group-hover:opacity-0" />
-
-                {/* Hover Gradient Background */}
                 <div 
                   className="absolute inset-0 opacity-0 group-hover:opacity-100 rounded-[8px] transition-opacity duration-300"
                   style={{ backgroundImage: "linear-gradient(rgb(51, 65, 255) 0%, rgb(129, 162, 252) 100%), linear-gradient(90deg, rgb(54, 67, 255) 0%, rgb(54, 67, 255) 100%)" }}
                 />
-
-                {/* Default Inner Shadow */}
                 <div className="absolute inset-0 pointer-events-none shadow-[inset_0px_1px_20px_6px_rgba(255,255,255,0.16)] rounded-[8px] transition-opacity duration-300 group-hover:opacity-0" />
-
-                {/* Hover Inner Shadows */}
                 <div className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 shadow-[inset_0px_0px_12px_0px_rgba(241,201,255,0.2),inset_0px_1px_8px_0px_rgba(255,255,255,0.12),inset_0px_1px_20px_6px_rgba(255,255,255,0.16)] rounded-[8px] transition-opacity duration-300" />
-
                 <span className="relative z-10">Try Seedance 2.0</span>
               </button>
             </Link>
           </div>
 
-          {/* ── Right: mosaic grid ── */}
+          {/* ── Right: waterfall/masonry grid (same as TemplateSection) ── */}
           <div className="hidden md:block p-6 md:p-8 lg:p-10 pl-0">
-            {/* 
-              Responsive columns matching TemplateSection breakpoints:
-              - md (768+): 2 columns
-              - lg (1024+): 3 columns  
-              - xl (1280+): 4 columns
-              No row-span-2 — all tiles are uniform aspect-video.
-              Two tiles use col-span-2 for wider "landscape" variety.
-            */}
             <div className="relative w-full max-h-[1000px] overflow-hidden">
-              <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2 w-full">
-                <MosaicTile src={mosaicImages[0]} className="aspect-video" />
-                <MosaicTile src={mosaicImages[1]} className="aspect-video" />
-                <MosaicTile src={mosaicImages[2]} className="aspect-video" />
-                <MosaicTile src={mosaicImages[3]} className="aspect-video" />
-                <MosaicTile src={mosaicImages[4]} className="aspect-video col-span-2" />
-                <MosaicTile src={mosaicImages[5]} className="aspect-video" />
-                <MosaicTile src={mosaicImages[6]} className="aspect-video" />
-                <MosaicTile src={mosaicImages[7]} className="aspect-video" />
-                <MosaicTile src={mosaicImages[8]} className="aspect-video" />
-                <MosaicTile src={mosaicImages[9]} className="aspect-video col-span-2" />
-                <MosaicTile src={mosaicImages[10]} className="aspect-video" />
-                <MosaicTile src={mosaicImages[11]} className="aspect-video" />
+              {/* 
+                CSS columns masonry — exact same pattern as TemplateSection:
+                columns-* with break-inside-avoid and varied aspect ratios
+              */}
+              <div className="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-2 [column-fill:_balance]">
+                {mosaicTiles.map((tile, idx) => (
+                  <div key={idx} className="break-inside-avoid mb-2">
+                    <MosaicTile image={tile.image} aspect={tile.aspect} />
+                  </div>
+                ))}
               </div>
 
               {/* View All Overlay */}
@@ -270,7 +247,7 @@ export default function SeedancePromoFloor() {
                 <div
                   className="absolute inset-0 w-full h-full pointer-events-none"
                   style={{
-                    background: "linear-gradient(180deg, transparent 0%, rgba(10, 10, 12, 1) 99%)"
+                    background: "linear-gradient(180deg, transparent 0%, rgba(5, 5, 6, 1) 99%)"
                   }}
                 />
                 <ViewAllButton />
@@ -278,14 +255,15 @@ export default function SeedancePromoFloor() {
             </div>
           </div>
 
-          {/* ── Mobile-only: smaller mosaic (2x2 teaser) ──────────── */}
+          {/* ── Mobile: waterfall 2-col ──────────── */}
           <div className="md:hidden p-6 pt-0">
-            <div className="relative max-h-[300px] overflow-hidden">
-              <div className="grid grid-cols-2 gap-2">
-                <MosaicTile src={mosaicImages[0]} className="aspect-video" />
-                <MosaicTile src={mosaicImages[1]} className="aspect-video" />
-                <MosaicTile src={mosaicImages[2]} className="aspect-video" />
-                <MosaicTile src={mosaicImages[3]} className="aspect-video" />
+            <div className="relative max-h-[400px] overflow-hidden">
+              <div className="columns-2 gap-2 [column-fill:_balance]">
+                {mosaicTiles.slice(0, 6).map((tile, idx) => (
+                  <div key={idx} className="break-inside-avoid mb-2">
+                    <MosaicTile image={tile.image} aspect={tile.aspect} />
+                  </div>
+                ))}
               </div>
 
               {/* View All Overlay — mobile */}
@@ -293,7 +271,7 @@ export default function SeedancePromoFloor() {
                 <div
                   className="absolute inset-0 w-full h-full pointer-events-none"
                   style={{
-                    background: "linear-gradient(180deg, transparent 0%, rgba(10, 10, 12, 1) 99%)"
+                    background: "linear-gradient(180deg, transparent 0%, rgba(5, 5, 6, 1) 99%)"
                   }}
                 />
                 <ViewAllButton />
