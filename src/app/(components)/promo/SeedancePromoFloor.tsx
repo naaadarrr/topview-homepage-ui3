@@ -57,7 +57,8 @@ function pad2(n: number) {
 function CountdownBlock({ value, label }: { value: string; label: string }) {
   return (
     <div className="flex flex-col items-center">
-      <div className="w-[56px] h-[56px] md:w-[64px] md:h-[64px] rounded-[8px] border border-white/10 bg-white/[0.04] flex items-center justify-center">
+      {/* Updated border to white/[0.03] as requested */}
+      <div className="w-[56px] h-[56px] md:w-[64px] md:h-[64px] rounded-[8px] border border-white/[0.03] bg-white/[0.04] flex items-center justify-center">
         <span className="text-white font-['Outfit',sans-serif] font-bold text-[28px] md:text-[32px] leading-none tabular-nums">
           {value}
         </span>
@@ -85,10 +86,7 @@ function MosaicTile({
         className="w-full h-full object-cover"
         loading="lazy"
       />
-      {/* 
-        Hover Overlay with "Use Template" CTA
-        Matches existing TemplateCard style: gradient mask + bottom button
-      */}
+      {/* Hover Overlay with "Use Template" CTA */}
       <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none group-hover:pointer-events-auto">
          {/* Bottom gradient mask */}
          <div className="absolute bottom-0 left-0 right-0 h-[64px] z-10 pointer-events-none bg-gradient-to-t from-black/60 to-transparent" />
@@ -125,12 +123,15 @@ export default function SeedancePromoFloor() {
   return (
     <section className="w-full px-4 md:px-8 py-0 relative z-10">
       {/* 
-        Background:
-        Changed from flat `#0D0D0F` to a subtle gradient to add depth/hierarchy as requested.
-        `bg-gradient-to-br from-[#1A1A1E] to-[#0A0A0C]` provides a slight lift while staying dark.
+        Background Changes:
+        1. Enhanced gradient for more visible depth (from subtle purple-blue to deep black)
+        2. Removed border as requested
       */}
       <div 
-        className="w-full rounded-[16px] overflow-hidden bg-gradient-to-br from-[#1e1e24] via-[#111113] to-[#050506] border border-white/[0.03]"
+        className="w-full rounded-[16px] overflow-hidden"
+        style={{
+          background: "radial-gradient(circle at top left, rgba(54, 67, 255, 0.08) 0%, rgba(17, 17, 19, 1) 40%, rgba(5, 5, 6, 1) 100%)"
+        }}
       >
         {/* Desktop: side-by-side | Mobile: stacked */}
         <div className="grid grid-cols-1 lg:grid-cols-[340px_1fr] xl:grid-cols-[380px_1fr]">
@@ -173,19 +174,33 @@ export default function SeedancePromoFloor() {
               </div>
             </div>
 
-            {/* Primary CTA */}
+            {/* 
+              Primary CTA - Updated to match "Start for Free" button hover effect
+              Uses layered approach: default solid bg, hover gradient overlay
+            */}
             <Link href={CTA_HREF} className="mt-2">
               <button
                 type="button"
-                className="w-full max-w-[260px] h-[44px] rounded-[8px] text-white text-[14px] font-['Outfit',sans-serif] font-bold transition-all duration-200 cursor-pointer hover:opacity-90 active:scale-[0.98] bg-[#3643ff]"
+                className="relative w-full max-w-[260px] h-[44px] rounded-[8px] text-white text-[14px] font-['Outfit',sans-serif] font-bold cursor-pointer overflow-hidden group transition-all duration-200 active:scale-[0.98]"
               >
-                Try Seedance 2.0
+                {/* Default Background */}
+                <div className="absolute inset-0 bg-[#3643ff] rounded-[8px] transition-opacity duration-300 group-hover:opacity-0" />
+
+                {/* Hover Gradient Background */}
+                <div 
+                  className="absolute inset-0 opacity-0 group-hover:opacity-100 rounded-[8px] transition-opacity duration-300"
+                  style={{ backgroundImage: "linear-gradient(rgb(51, 65, 255) 0%, rgb(129, 162, 252) 100%), linear-gradient(90deg, rgb(54, 67, 255) 0%, rgb(54, 67, 255) 100%)" }}
+                />
+
+                {/* Default Inner Shadow */}
+                <div className="absolute inset-0 pointer-events-none shadow-[inset_0px_1px_20px_6px_rgba(255,255,255,0.16)] rounded-[8px] transition-opacity duration-300 group-hover:opacity-0" />
+
+                {/* Hover Inner Shadows */}
+                <div className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 shadow-[inset_0px_0px_12px_0px_rgba(241,201,255,0.2),inset_0px_1px_8px_0px_rgba(255,255,255,0.12),inset_0px_1px_20px_6px_rgba(255,255,255,0.16)] rounded-[8px] transition-opacity duration-300" />
+
+                <span className="relative z-10">Try Seedance 2.0</span>
               </button>
             </Link>
-
-            {/* 
-               Removed: "Explore Seedance 2.0" secondary link.
-            */}
           </div>
 
           {/* ── Right: mosaic grid ─────────────────────────────────── */}
@@ -212,27 +227,32 @@ export default function SeedancePromoFloor() {
             </div>
 
             {/* 
-              "View all" Button
-              Changed from text link to button styled like TemplateSection "View all"
-              Scaled down slightly (py-2 px-6 vs py-3 px-12) to fit module context
+              "View all" Button - Updated to match TemplateSection style exactly
+              Same background gradients, shadows, and hover effects
             */}
             <div className="flex justify-end mt-4">
               <Link href={CTA_HREF}>
-                 <button
-                  type="button"
-                  className="relative z-10 pointer-events-auto backdrop-blur-[20px] border border-[rgba(255,255,255,0.08)] px-6 py-2 rounded-[8px] group overflow-hidden transition-all duration-300 active:scale-95 text-white/80 hover:text-white font-['Outfit',sans-serif] font-medium text-[13px]"
+                <button
+                  onClick={() => {}}
+                  className="relative z-10 pointer-events-auto backdrop-blur-[20px] border border-[rgba(255,255,255,0.03)] px-12 py-3 rounded-[12px] group overflow-hidden w-[200px] transition-all duration-300 active:scale-95"
                   style={{
-                    background: "linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%)"
+                    background: "linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.08) 100%), linear-gradient(0deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.08) 100%)"
                   }}
                 >
-                  <span className="relative z-10 flex items-center gap-2">
-                    View all of Seedance 2.0
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="opacity-70 group-hover:opacity-100 transition-opacity">
-                      <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
+                  {/* Default Shadow State */}
+                  <div className="absolute inset-0 shadow-[inset_0px_1px_24px_6px_rgba(255,255,255,0.16)] pointer-events-none transition-opacity duration-300 group-hover:opacity-0" />
+
+                  {/* Hover Background & Shadow State */}
+                  <div
+                    className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none shadow-[inset_0px_0px_12px_0px_rgba(241,201,255,0.2),inset_0px_1px_8px_0px_rgba(255,255,255,0.12),inset_0px_1px_20px_6px_rgba(255,255,255,0.16)]"
+                    style={{
+                      background: "linear-gradient(90deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.24) 100%), linear-gradient(0deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.08) 100%)"
+                    }}
+                  />
+
+                  <span className="relative text-white font-['Outfit',sans-serif] font-bold text-[16px] leading-[24px]">
+                    View all
                   </span>
-                  {/* Hover glow effect */}
-                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-white/[0.05]" />
                 </button>
               </Link>
             </div>
@@ -246,20 +266,27 @@ export default function SeedancePromoFloor() {
               <MosaicTile src={mosaicImages[2]} className="aspect-video" />
               <MosaicTile src={mosaicImages[3]} className="aspect-video" />
             </div>
-            <div className="flex justify-end mt-4">
-               <Link href={CTA_HREF} className="w-full">
-                 <button
-                  type="button"
-                  className="w-full relative z-10 pointer-events-auto backdrop-blur-[20px] border border-[rgba(255,255,255,0.08)] px-4 py-2.5 rounded-[8px] group overflow-hidden transition-all duration-300 active:scale-95 text-white/80 hover:text-white font-['Outfit',sans-serif] font-medium text-[13px]"
+            <div className="flex justify-center mt-4">
+              <Link href={CTA_HREF}>
+                <button
+                  className="relative z-10 pointer-events-auto backdrop-blur-[20px] border border-[rgba(255,255,255,0.03)] px-12 py-3 rounded-[12px] group overflow-hidden w-[200px] transition-all duration-300 active:scale-95"
                   style={{
-                    background: "linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%)"
+                    background: "linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.08) 100%), linear-gradient(0deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.08) 100%)"
                   }}
                 >
-                  <span className="relative z-10 flex items-center justify-center gap-2">
-                    View all of Seedance 2.0
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
+                  {/* Default Shadow State */}
+                  <div className="absolute inset-0 shadow-[inset_0px_1px_24px_6px_rgba(255,255,255,0.16)] pointer-events-none transition-opacity duration-300 group-hover:opacity-0" />
+
+                  {/* Hover Background & Shadow State */}
+                  <div
+                    className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none shadow-[inset_0px_0px_12px_0px_rgba(241,201,255,0.2),inset_0px_1px_8px_0px_rgba(255,255,255,0.12),inset_0px_1px_20px_6px_rgba(255,255,255,0.16)]"
+                    style={{
+                      background: "linear-gradient(90deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.24) 100%), linear-gradient(0deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.08) 100%)"
+                    }}
+                  />
+
+                  <span className="relative text-white font-['Outfit',sans-serif] font-bold text-[16px] leading-[24px]">
+                    View all
                   </span>
                 </button>
               </Link>
