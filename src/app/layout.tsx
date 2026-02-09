@@ -38,13 +38,12 @@ export default async function RootLayout({
               <Providers>
                 {/* Header & Banner - Combined in a fixed container for consistent "follow" behavior */}
                 <header className="fixed top-0 left-0 right-0 z-[1000] flex flex-col">
-                  <NanoBananaBanner />
                   <nav className="w-full">
                     <ResponsiveNavBar />
                   </nav>
                 </header>
 
-                <main className="pt-[112px]">
+                <main className="pt-[64px]">
                   {children}
                 </main>
 
