@@ -68,6 +68,7 @@ function CountdownBlock({ value, label }: { value: string; label: string }) {
           style={{
             backgroundImage: "linear-gradient(180deg, #FFFFFF 0%, rgba(255, 255, 255, 0.4) 100%)"
           }}
+          suppressHydrationWarning
         >
           {value}
         </span>
@@ -159,12 +160,14 @@ function ViewAllButton() {
 export default function SeedancePromoFloor() {
   const endMs = new Date(PROMO_END_ISO).getTime();
   const [timeLeft, setTimeLeft] = useState<TimeLeft>(() => calcTimeLeft(endMs));
+  const [mounted, setMounted] = useState(false);
 
   const tick = useCallback(() => {
     setTimeLeft(calcTimeLeft(endMs));
   }, [endMs]);
 
   useEffect(() => {
+    setMounted(true); // Mark as mounted to prevent hydration mismatch
     tick(); // sync on mount
     const id = setInterval(tick, 1000);
     return () => clearInterval(id);
@@ -223,14 +226,14 @@ export default function SeedancePromoFloor() {
                 </svg>
                 <span>{timeLeft.expired ? "Offer has ended" : "Limited Time Access"}</span>
               </div>
-              <div className="flex items-start gap-1">
-                <CountdownBlock value={pad2(timeLeft.days)} label="Days" />
+              <div className="flex items-start gap-1" suppressHydrationWarning>
+                <CountdownBlock value={mounted ? pad2(timeLeft.days) : "00"} label="Days" />
                 <CountdownSeparator />
-                <CountdownBlock value={pad2(timeLeft.hours)} label="Hours" />
+                <CountdownBlock value={mounted ? pad2(timeLeft.hours) : "00"} label="Hours" />
                 <CountdownSeparator />
-                <CountdownBlock value={pad2(timeLeft.minutes)} label="Minutes" />
+                <CountdownBlock value={mounted ? pad2(timeLeft.minutes) : "00"} label="Minutes" />
                 <CountdownSeparator />
-                <CountdownBlock value={pad2(timeLeft.seconds)} label="Seconds" />
+                <CountdownBlock value={mounted ? pad2(timeLeft.seconds) : "00"} label="Seconds" />
               </div>
             </div>
 
