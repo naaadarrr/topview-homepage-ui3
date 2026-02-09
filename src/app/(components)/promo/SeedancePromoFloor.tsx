@@ -59,13 +59,31 @@ function CountdownBlock({ value, label }: { value: string; label: string }) {
   return (
     <div className="flex flex-col items-center">
       <div className="w-[48px] h-[48px] md:w-[56px] md:h-[56px] rounded-[8px] border border-white/[0.03] bg-white/[0.04] flex items-center justify-center">
-        <span className="text-white/60 font-['Outfit',sans-serif] font-semibold text-[22px] md:text-[26px] leading-none tabular-nums">
+        {/* 
+          Gradient Text: white to transparent/grey
+          Use bg-clip-text with text-transparent
+        */}
+        <span 
+          className="font-['Outfit',sans-serif] font-semibold text-[22px] md:text-[26px] leading-none tabular-nums bg-clip-text text-transparent"
+          style={{
+            backgroundImage: "linear-gradient(180deg, #FFFFFF 0%, rgba(255, 255, 255, 0.4) 100%)"
+          }}
+        >
           {value}
         </span>
       </div>
       <span className="text-white/40 text-[10px] font-['Outfit',sans-serif] mt-1 uppercase tracking-wider">
         {label}
       </span>
+    </div>
+  );
+}
+
+/** Separator dot between countdown blocks */
+function CountdownSeparator() {
+  return (
+    <div className="flex flex-col h-[48px] md:h-[56px] justify-center pb-1">
+      <span className="text-white/20 font-bold text-[20px]">:</span>
     </div>
   );
 }
@@ -154,11 +172,15 @@ export default function SeedancePromoFloor() {
 
   return (
     <section className="w-full px-4 md:px-8 py-0 relative z-10">
-      {/* Simple linear gradient: top-left to bottom-right */}
+      {/* 
+        Linear gradient background: #232326 to transparent (background color)
+        Using "from-[#232326] to-transparent" assuming the page bg is black or dark.
+        If "背景色" refers to page bg (#000), then to-black works.
+      */}
       <div 
         className="relative w-full rounded-[16px] overflow-hidden"
         style={{
-          background: "linear-gradient(135deg, rgba(30, 30, 50, 1) 0%, rgba(12, 12, 16, 1) 50%, rgba(5, 5, 6, 1) 100%)"
+          background: "linear-gradient(135deg, #232326 0%, rgba(0,0,0,0) 100%)"
         }}
       >
         {/* Desktop: side-by-side | Mobile: stacked */}
@@ -201,10 +223,13 @@ export default function SeedancePromoFloor() {
                 </svg>
                 <span>{timeLeft.expired ? "Offer has ended" : "Limited Time Access"}</span>
               </div>
-              <div className="flex items-start gap-2">
+              <div className="flex items-start gap-1">
                 <CountdownBlock value={pad2(timeLeft.days)} label="Days" />
+                <CountdownSeparator />
                 <CountdownBlock value={pad2(timeLeft.hours)} label="Hours" />
+                <CountdownSeparator />
                 <CountdownBlock value={pad2(timeLeft.minutes)} label="Minutes" />
+                <CountdownSeparator />
                 <CountdownBlock value={pad2(timeLeft.seconds)} label="Seconds" />
               </div>
             </div>
@@ -215,25 +240,30 @@ export default function SeedancePromoFloor() {
                 type="button"
                 className="relative w-full max-w-[260px] h-[44px] rounded-[8px] text-white text-[14px] font-['Outfit',sans-serif] font-bold cursor-pointer overflow-hidden group transition-all duration-200 active:scale-[0.98]"
               >
+                {/* Default Background */}
                 <div className="absolute inset-0 bg-[#3643ff] rounded-[8px] transition-opacity duration-300 group-hover:opacity-0" />
+
+                {/* Hover Gradient Background */}
                 <div 
                   className="absolute inset-0 opacity-0 group-hover:opacity-100 rounded-[8px] transition-opacity duration-300"
                   style={{ backgroundImage: "linear-gradient(rgb(51, 65, 255) 0%, rgb(129, 162, 252) 100%), linear-gradient(90deg, rgb(54, 67, 255) 0%, rgb(54, 67, 255) 100%)" }}
                 />
+
+                {/* Default Inner Shadow */}
                 <div className="absolute inset-0 pointer-events-none shadow-[inset_0px_1px_20px_6px_rgba(255,255,255,0.16)] rounded-[8px] transition-opacity duration-300 group-hover:opacity-0" />
+
+                {/* Hover Inner Shadows */}
                 <div className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 shadow-[inset_0px_0px_12px_0px_rgba(241,201,255,0.2),inset_0px_1px_8px_0px_rgba(255,255,255,0.12),inset_0px_1px_20px_6px_rgba(255,255,255,0.16)] rounded-[8px] transition-opacity duration-300" />
+
                 <span className="relative z-10">Try Seedance 2.0</span>
               </button>
             </Link>
           </div>
 
-          {/* ── Right: waterfall/masonry grid (same as TemplateSection) ── */}
+          {/* ── Right: waterfall/masonry grid ── */}
           <div className="hidden md:block p-6 md:p-8 lg:p-10 pl-0">
             <div className="relative w-full max-h-[1000px] overflow-hidden">
-              {/* 
-                CSS columns masonry — exact same pattern as TemplateSection:
-                columns-* with break-inside-avoid and varied aspect ratios
-              */}
+              {/* CSS columns masonry */}
               <div className="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-2 [column-fill:_balance]">
                 {mosaicTiles.map((tile, idx) => (
                   <div key={idx} className="break-inside-avoid mb-2">
