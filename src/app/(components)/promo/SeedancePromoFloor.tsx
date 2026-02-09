@@ -178,7 +178,7 @@ export default function SeedancePromoFloor() {
         If "背景色" refers to page bg (#000), then to-black works.
       */}
       <div 
-        className="relative w-full rounded-[16px] overflow-hidden"
+        className="relative w-full rounded-[16px] overflow-hidden border border-white/[0.03]"
         style={{
           background: "linear-gradient(135deg, #232326 0%, rgba(0,0,0,0) 100%)"
         }}
@@ -273,7 +273,7 @@ export default function SeedancePromoFloor() {
               </div>
 
               {/* View All Overlay */}
-              <div className="absolute bottom-0 left-0 right-0 h-[200px] flex items-end justify-center pb-12 pointer-events-none z-20">
+              <div className="absolute bottom-0 left-0 right-0 h-[200px] flex items-end justify-center pb-12 pointer-events-none z-40">
                 <div
                   className="absolute inset-0 w-full h-full pointer-events-none"
                   style={{
@@ -297,7 +297,7 @@ export default function SeedancePromoFloor() {
               </div>
 
               {/* View All Overlay — mobile */}
-              <div className="absolute bottom-0 left-0 right-0 h-[160px] flex items-end justify-center pb-8 pointer-events-none z-20">
+              <div className="absolute bottom-0 left-0 right-0 h-[160px] flex items-end justify-center pb-8 pointer-events-none z-40">
                 <div
                   className="absolute inset-0 w-full h-full pointer-events-none"
                   style={{
