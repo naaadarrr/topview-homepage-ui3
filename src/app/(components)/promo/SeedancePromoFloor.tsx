@@ -189,7 +189,7 @@ export default function SeedancePromoFloor() {
         {/* Desktop: side-by-side | Mobile: stacked */}
         <div className="grid grid-cols-1 lg:grid-cols-[340px_1fr] xl:grid-cols-[380px_1fr]">
           {/* ── Left: promo card ───────────────────────────────────── */}
-          <div className="flex flex-col justify-start gap-4 p-6 md:p-6 lg:p-8 h-full">
+          <div className="flex flex-col justify-start gap-5 p-6 md:p-8 lg:p-10 h-full">
             {/* Title */}
             <h2 className="font-['Outfit',sans-serif] font-semibold text-[28px] md:text-[36px] leading-[1.15] tracking-tight">
               <span
@@ -264,8 +264,8 @@ export default function SeedancePromoFloor() {
           </div>
 
           {/* ── Right: waterfall/masonry grid ── */}
-          <div className="hidden md:block p-6 md:p-6 lg:p-8 pl-0">
-            <div className="relative w-full max-h-[600px] overflow-hidden">
+          <div className="hidden md:block p-6 md:p-8 lg:p-10 pl-0">
+            <div className="relative w-full max-h-[850px] overflow-hidden">
               {/* CSS columns masonry */}
               <div className="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-2 [column-fill:_balance]">
                 {mosaicTiles.map((tile, idx) => (
@@ -290,7 +290,7 @@ export default function SeedancePromoFloor() {
 
           {/* ── Mobile: waterfall 2-col ──────────── */}
           <div className="md:hidden p-6 pt-0">
-            <div className="relative max-h-[300px] overflow-hidden">
+            <div className="relative max-h-[450px] overflow-hidden">
               <div className="columns-2 gap-2 [column-fill:_balance]">
                 {mosaicTiles.slice(0, 6).map((tile, idx) => (
                   <div key={idx} className="break-inside-avoid mb-2">

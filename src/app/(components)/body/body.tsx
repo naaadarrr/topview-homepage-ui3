@@ -38,7 +38,7 @@ export default function Body() {
         </SectionWithTitle>
 
         {/* 3. Trusted By (Logo Wall replacement) */}
-        <div className="pb-[48px]">
+        <div className="pb-[64px]">
           <TrustedBy />
         </div>
 
