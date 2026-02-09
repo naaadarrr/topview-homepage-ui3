@@ -7,6 +7,7 @@ import HeroSection from "@/app/(components)/hero/HeroSection";
 import VideoCarousel from "@/app/(components)/hero/VideoCarousel";
 import TrustedBy from "@/app/(components)/hero/TrustedBy";
 import TemplateSection from "@/app/(components)/hero/TemplateSection";
+import SeedancePromoFloor from "@/app/(components)/promo/SeedancePromoFloor";
 
 const imgBgHero = "/hero/bg-hero.png";
 
@@ -38,6 +39,11 @@ export default function Body() {
 
         {/* 3. Trusted By (Logo Wall replacement) */}
         <TrustedBy />
+
+        {/* 3.5 Seedance 2.0 Promotion Floor */}
+        <div className="mt-[48px] relative z-10">
+          <SeedancePromoFloor />
+        </div>
 
         {/* 4. Template Sections */}
         <div className="flex flex-col gap-[48px] mt-[48px] relative z-10">
