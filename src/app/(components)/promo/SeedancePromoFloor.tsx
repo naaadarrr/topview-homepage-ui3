@@ -57,9 +57,9 @@ function pad2(n: number) {
 function CountdownBlock({ value, label }: { value: string; label: string }) {
   return (
     <div className="flex flex-col items-center">
-      {/* Updated border to white/[0.03] as requested */}
       <div className="w-[56px] h-[56px] md:w-[64px] md:h-[64px] rounded-[8px] border border-white/[0.03] bg-white/[0.04] flex items-center justify-center">
-        <span className="text-white font-['Outfit',sans-serif] font-bold text-[28px] md:text-[32px] leading-none tabular-nums">
+        {/* Dimmed countdown numbers */}
+        <span className="text-white/60 font-['Outfit',sans-serif] font-bold text-[28px] md:text-[32px] leading-none tabular-nums">
           {value}
         </span>
       </div>
@@ -105,6 +105,36 @@ function MosaicTile({
   );
 }
 
+/** Shared View All button — exact replica of TemplateSection style */
+function ViewAllButton() {
+  return (
+    <Link href={CTA_HREF}>
+      <button
+        type="button"
+        className="relative z-10 pointer-events-auto backdrop-blur-[20px] border border-[rgba(255,255,255,0.03)] px-12 py-3 rounded-[12px] group overflow-hidden w-[200px] transition-all duration-300 active:scale-95"
+        style={{
+          background: "linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.08) 100%), linear-gradient(0deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.08) 100%)"
+        }}
+      >
+        {/* Default Shadow State */}
+        <div className="absolute inset-0 shadow-[inset_0px_1px_24px_6px_rgba(255,255,255,0.16)] pointer-events-none transition-opacity duration-300 group-hover:opacity-0" />
+
+        {/* Hover Background & Shadow State */}
+        <div
+          className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none shadow-[inset_0px_0px_12px_0px_rgba(241,201,255,0.2),inset_0px_1px_8px_0px_rgba(255,255,255,0.12),inset_0px_1px_20px_6px_rgba(255,255,255,0.16)]"
+          style={{
+            background: "linear-gradient(90deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.24) 100%), linear-gradient(0deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.08) 100%)"
+          }}
+        />
+
+        <span className="relative text-white font-['Outfit',sans-serif] font-bold text-[16px] leading-[24px]">
+          View all
+        </span>
+      </button>
+    </Link>
+  );
+}
+
 // ─── Main component ────────────────────────────────────────────────────────────
 export default function SeedancePromoFloor() {
   const endMs = new Date(PROMO_END_ISO).getTime();
@@ -122,11 +152,6 @@ export default function SeedancePromoFloor() {
 
   return (
     <section className="w-full px-4 md:px-8 py-0 relative z-10">
-      {/* 
-        Background Changes:
-        1. Enhanced gradient for more visible depth (from subtle purple-blue to deep black)
-        2. Removed border as requested
-      */}
       <div 
         className="w-full rounded-[16px] overflow-hidden"
         style={{
@@ -137,10 +162,17 @@ export default function SeedancePromoFloor() {
         <div className="grid grid-cols-1 lg:grid-cols-[340px_1fr] xl:grid-cols-[380px_1fr]">
           {/* ── Left: promo card ───────────────────────────────────── */}
           <div className="flex flex-col justify-start gap-5 p-6 md:p-8 lg:p-10 h-full">
-            {/* Title */}
-            <h2 className="text-white font-['Outfit',sans-serif] font-extrabold text-[28px] md:text-[36px] leading-[1.15] tracking-tight">
-              Seedance 2.0{" "}
-              <span className="block">Unlimited</span>
+            {/* Title — "Seedance 2.0" highlighted with gradient */}
+            <h2 className="font-['Outfit',sans-serif] font-extrabold text-[28px] md:text-[36px] leading-[1.15] tracking-tight">
+              <span
+                className="bg-clip-text text-transparent"
+                style={{
+                  backgroundImage: "linear-gradient(90deg, #7881FF 0%, #C1C5FF 100%)"
+                }}
+              >
+                Seedance 2.0
+              </span>
+              <span className="block text-white">Unlimited</span>
             </h2>
 
             {/* Subtitle */}
@@ -174,10 +206,7 @@ export default function SeedancePromoFloor() {
               </div>
             </div>
 
-            {/* 
-              Primary CTA - Updated to match "Start for Free" button hover effect
-              Uses layered approach: default solid bg, hover gradient overlay
-            */}
+            {/* Primary CTA */}
             <Link href={CTA_HREF} className="mt-2">
               <button
                 type="button"
@@ -203,93 +232,66 @@ export default function SeedancePromoFloor() {
             </Link>
           </div>
 
-          {/* ── Right: mosaic grid ─────────────────────────────────── */}
-          <div className="hidden md:flex flex-col p-6 md:p-8 lg:p-10 pl-0">
-            <div className="grid grid-cols-5 grid-rows-3 gap-2 w-full h-full min-h-[320px]">
-              {/* Row 1 */}
-              <MosaicTile src={mosaicImages[0]} className="col-span-1 row-span-1" />
-              <MosaicTile src={mosaicImages[1]} className="col-span-1 row-span-1" />
-              <MosaicTile src={mosaicImages[2]} className="col-span-1 row-span-1" />
-              <MosaicTile src={mosaicImages[3]} className="col-span-1 row-span-1" />
-              <MosaicTile src={mosaicImages[4]} className="col-span-1 row-span-2" />
+          {/* ── Right: mosaic grid with overlay "View all" (matching TemplateSection pattern) ── */}
+          <div className="hidden md:block p-6 md:p-8 lg:p-10 pl-0">
+            {/* Height-constrained container with overflow hidden + absolute overlay */}
+            <div className="relative w-full max-h-[500px] overflow-hidden">
+              {/* Mosaic grid */}
+              <div className="grid grid-cols-5 grid-rows-3 gap-2 w-full min-h-[500px]">
+                {/* Row 1 */}
+                <MosaicTile src={mosaicImages[0]} className="col-span-1 row-span-1" />
+                <MosaicTile src={mosaicImages[1]} className="col-span-1 row-span-1" />
+                <MosaicTile src={mosaicImages[2]} className="col-span-1 row-span-1" />
+                <MosaicTile src={mosaicImages[3]} className="col-span-1 row-span-1" />
+                <MosaicTile src={mosaicImages[4]} className="col-span-1 row-span-2" />
 
-              {/* Row 2 */}
-              <MosaicTile src={mosaicImages[5]} className="col-span-1 row-span-1" />
-              <MosaicTile src={mosaicImages[6]} className="col-span-1 row-span-2" />
-              <MosaicTile src={mosaicImages[7]} className="col-span-1 row-span-1" />
-              <MosaicTile src={mosaicImages[8]} className="col-span-1 row-span-1" />
+                {/* Row 2 */}
+                <MosaicTile src={mosaicImages[5]} className="col-span-1 row-span-1" />
+                <MosaicTile src={mosaicImages[6]} className="col-span-1 row-span-2" />
+                <MosaicTile src={mosaicImages[7]} className="col-span-1 row-span-1" />
+                <MosaicTile src={mosaicImages[8]} className="col-span-1 row-span-1" />
 
-              {/* Row 3 */}
-              <MosaicTile src={mosaicImages[9]} className="col-span-1 row-span-1" />
-              <MosaicTile src={mosaicImages[10]} className="col-span-1 row-span-1" />
-              <MosaicTile src={mosaicImages[11]} className="col-span-1 row-span-1" />
-              <MosaicTile src={mosaicImages[12]} className="col-span-1 row-span-1" />
-            </div>
+                {/* Row 3 */}
+                <MosaicTile src={mosaicImages[9]} className="col-span-1 row-span-1" />
+                <MosaicTile src={mosaicImages[10]} className="col-span-1 row-span-1" />
+                <MosaicTile src={mosaicImages[11]} className="col-span-1 row-span-1" />
+                <MosaicTile src={mosaicImages[12]} className="col-span-1 row-span-1" />
+              </div>
 
-            {/* 
-              "View all" Button - Updated to match TemplateSection style exactly
-              Same background gradients, shadows, and hover effects
-            */}
-            <div className="flex justify-end mt-4">
-              <Link href={CTA_HREF}>
-                <button
-                  onClick={() => {}}
-                  className="relative z-10 pointer-events-auto backdrop-blur-[20px] border border-[rgba(255,255,255,0.03)] px-12 py-3 rounded-[12px] group overflow-hidden w-[200px] transition-all duration-300 active:scale-95"
+              {/* View All Overlay — exact same pattern as TemplateSection */}
+              <div className="absolute bottom-0 left-0 right-0 h-[200px] flex items-end justify-center pb-12 pointer-events-none z-20">
+                {/* Gradient mask: transparent -> module background */}
+                <div
+                  className="absolute inset-0 w-full h-full pointer-events-none"
                   style={{
-                    background: "linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.08) 100%), linear-gradient(0deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.08) 100%)"
+                    background: "linear-gradient(180deg, rgba(0, 0, 0, 0.00) 0%, rgba(5, 5, 6, 1) 99%)"
                   }}
-                >
-                  {/* Default Shadow State */}
-                  <div className="absolute inset-0 shadow-[inset_0px_1px_24px_6px_rgba(255,255,255,0.16)] pointer-events-none transition-opacity duration-300 group-hover:opacity-0" />
-
-                  {/* Hover Background & Shadow State */}
-                  <div
-                    className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none shadow-[inset_0px_0px_12px_0px_rgba(241,201,255,0.2),inset_0px_1px_8px_0px_rgba(255,255,255,0.12),inset_0px_1px_20px_6px_rgba(255,255,255,0.16)]"
-                    style={{
-                      background: "linear-gradient(90deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.24) 100%), linear-gradient(0deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.08) 100%)"
-                    }}
-                  />
-
-                  <span className="relative text-white font-['Outfit',sans-serif] font-bold text-[16px] leading-[24px]">
-                    View all
-                  </span>
-                </button>
-              </Link>
+                />
+                <ViewAllButton />
+              </div>
             </div>
           </div>
 
           {/* ── Mobile-only: smaller mosaic (2x2 teaser) ──────────── */}
           <div className="md:hidden p-6 pt-0">
-            <div className="grid grid-cols-2 gap-2">
-              <MosaicTile src={mosaicImages[0]} className="aspect-video" />
-              <MosaicTile src={mosaicImages[1]} className="aspect-video" />
-              <MosaicTile src={mosaicImages[2]} className="aspect-video" />
-              <MosaicTile src={mosaicImages[3]} className="aspect-video" />
-            </div>
-            <div className="flex justify-center mt-4">
-              <Link href={CTA_HREF}>
-                <button
-                  className="relative z-10 pointer-events-auto backdrop-blur-[20px] border border-[rgba(255,255,255,0.03)] px-12 py-3 rounded-[12px] group overflow-hidden w-[200px] transition-all duration-300 active:scale-95"
+            <div className="relative max-h-[300px] overflow-hidden">
+              <div className="grid grid-cols-2 gap-2">
+                <MosaicTile src={mosaicImages[0]} className="aspect-video" />
+                <MosaicTile src={mosaicImages[1]} className="aspect-video" />
+                <MosaicTile src={mosaicImages[2]} className="aspect-video" />
+                <MosaicTile src={mosaicImages[3]} className="aspect-video" />
+              </div>
+
+              {/* View All Overlay — mobile */}
+              <div className="absolute bottom-0 left-0 right-0 h-[160px] flex items-end justify-center pb-8 pointer-events-none z-20">
+                <div
+                  className="absolute inset-0 w-full h-full pointer-events-none"
                   style={{
-                    background: "linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.08) 100%), linear-gradient(0deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.08) 100%)"
+                    background: "linear-gradient(180deg, rgba(0, 0, 0, 0.00) 0%, rgba(5, 5, 6, 1) 99%)"
                   }}
-                >
-                  {/* Default Shadow State */}
-                  <div className="absolute inset-0 shadow-[inset_0px_1px_24px_6px_rgba(255,255,255,0.16)] pointer-events-none transition-opacity duration-300 group-hover:opacity-0" />
-
-                  {/* Hover Background & Shadow State */}
-                  <div
-                    className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none shadow-[inset_0px_0px_12px_0px_rgba(241,201,255,0.2),inset_0px_1px_8px_0px_rgba(255,255,255,0.12),inset_0px_1px_20px_6px_rgba(255,255,255,0.16)]"
-                    style={{
-                      background: "linear-gradient(90deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.24) 100%), linear-gradient(0deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.08) 100%)"
-                    }}
-                  />
-
-                  <span className="relative text-white font-['Outfit',sans-serif] font-bold text-[16px] leading-[24px]">
-                    View all
-                  </span>
-                </button>
-              </Link>
+                />
+                <ViewAllButton />
+              </div>
             </div>
           </div>
         </div>
