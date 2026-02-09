@@ -20,7 +20,7 @@ export default function TrustedBy() {
   const doubledLogos = [...logos, ...logos];
 
   return (
-    <div className="w-full flex flex-col gap-6 items-center pb-24 pt-0 overflow-hidden">
+    <div className="w-full flex flex-col gap-6 items-center pt-0 overflow-hidden">
       <p className="font-['Outfit',sans-serif] text-[20px] leading-[32px] text-[rgba(255,255,255,0.36)] text-center tracking-[0.004px] px-4">
         Trusted by top-tier companies of all sizes
       </p>

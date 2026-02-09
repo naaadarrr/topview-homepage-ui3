@@ -38,10 +38,12 @@ export default function Body() {
         </SectionWithTitle>
 
         {/* 3. Trusted By (Logo Wall replacement) */}
-        <TrustedBy />
+        <div className="pb-[48px]">
+          <TrustedBy />
+        </div>
 
         {/* 3.5 Seedance 2.0 Promotion Floor */}
-        <div className="mt-[48px] relative z-10">
+        <div className="relative z-10">
           <SeedancePromoFloor />
         </div>
 
