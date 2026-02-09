@@ -78,13 +78,31 @@ function MosaicTile({
   className?: string;
 }) {
   return (
-    <div className={`relative overflow-hidden rounded-[6px] ${className ?? ""}`}>
+    <div className={`relative group overflow-hidden rounded-[6px] ${className ?? ""}`}>
       <img
         src={src}
         alt=""
         className="w-full h-full object-cover"
         loading="lazy"
       />
+      {/* 
+        Hover Overlay with "Use Template" CTA
+        Matches existing TemplateCard style: gradient mask + bottom button
+      */}
+      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none group-hover:pointer-events-auto">
+         {/* Bottom gradient mask */}
+         <div className="absolute bottom-0 left-0 right-0 h-[64px] z-10 pointer-events-none bg-gradient-to-t from-black/60 to-transparent" />
+         
+         {/* CTA Button */}
+         <div className="absolute bottom-[8px] left-[8px] right-[8px] z-20 flex justify-center">
+            <button
+              type="button"
+              className="w-full h-[28px] rounded-[999px] bg-white text-black text-[10px] md:text-[11px] font-medium flex items-center justify-center cursor-pointer shadow-sm transition-transform duration-200 active:scale-[0.98]"
+            >
+              Use Template
+            </button>
+         </div>
+      </div>
     </div>
   );
 }
@@ -106,12 +124,19 @@ export default function SeedancePromoFloor() {
 
   return (
     <section className="w-full px-4 md:px-8 py-0 relative z-10">
-      <div className="w-full rounded-[16px] overflow-hidden bg-[#0D0D0F]">
+      {/* 
+        Background:
+        Changed from flat `#0D0D0F` to a subtle gradient to add depth/hierarchy as requested.
+        `bg-gradient-to-br from-[#1A1A1E] to-[#0A0A0C]` provides a slight lift while staying dark.
+      */}
+      <div 
+        className="w-full rounded-[16px] overflow-hidden bg-gradient-to-br from-[#1e1e24] via-[#111113] to-[#050506] border border-white/[0.03]"
+      >
         {/* Desktop: side-by-side | Mobile: stacked */}
         <div className="grid grid-cols-1 lg:grid-cols-[340px_1fr] xl:grid-cols-[380px_1fr]">
           {/* ── Left: promo card ───────────────────────────────────── */}
           <div className="flex flex-col justify-start gap-5 p-6 md:p-8 lg:p-10 h-full">
-            {/* Title - Badge removed */}
+            {/* Title */}
             <h2 className="text-white font-['Outfit',sans-serif] font-extrabold text-[28px] md:text-[36px] leading-[1.15] tracking-tight">
               Seedance 2.0{" "}
               <span className="block">Unlimited</span>
@@ -138,7 +163,6 @@ export default function SeedancePromoFloor() {
                     fill="currentColor"
                   />
                 </svg>
-                {/* Updated text: Limited Time Access */}
                 <span>{timeLeft.expired ? "Offer has ended" : "Limited Time Access"}</span>
               </div>
               <div className="flex items-start gap-2">
@@ -149,7 +173,7 @@ export default function SeedancePromoFloor() {
               </div>
             </div>
 
-            {/* Primary CTA - Default Blue Background */}
+            {/* Primary CTA */}
             <Link href={CTA_HREF} className="mt-2">
               <button
                 type="button"
@@ -159,13 +183,9 @@ export default function SeedancePromoFloor() {
               </button>
             </Link>
 
-            {/* Secondary link - Blue color */}
-            <Link
-              href={CTA_HREF}
-              className="text-[#7881FF] hover:text-[#5E69FF] text-[13px] font-['Outfit',sans-serif] underline underline-offset-2 transition-colors w-fit"
-            >
-              Explore Seedance 2.0
-            </Link>
+            {/* 
+               Removed: "Explore Seedance 2.0" secondary link.
+            */}
           </div>
 
           {/* ── Right: mosaic grid ─────────────────────────────────── */}
@@ -191,16 +211,29 @@ export default function SeedancePromoFloor() {
               <MosaicTile src={mosaicImages[12]} className="col-span-1 row-span-1" />
             </div>
 
-            {/* "View all" link at the bottom of the right module */}
-            <div className="flex justify-end mt-3">
-              <Link
-                href={CTA_HREF}
-                className="inline-flex items-center gap-1 text-white/60 hover:text-white text-[13px] font-['Outfit',sans-serif] font-medium transition-colors"
-              >
-                View all of Seedance 2.0
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
+            {/* 
+              "View all" Button
+              Changed from text link to button styled like TemplateSection "View all"
+              Scaled down slightly (py-2 px-6 vs py-3 px-12) to fit module context
+            */}
+            <div className="flex justify-end mt-4">
+              <Link href={CTA_HREF}>
+                 <button
+                  type="button"
+                  className="relative z-10 pointer-events-auto backdrop-blur-[20px] border border-[rgba(255,255,255,0.08)] px-6 py-2 rounded-[8px] group overflow-hidden transition-all duration-300 active:scale-95 text-white/80 hover:text-white font-['Outfit',sans-serif] font-medium text-[13px]"
+                  style={{
+                    background: "linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%)"
+                  }}
+                >
+                  <span className="relative z-10 flex items-center gap-2">
+                    View all of Seedance 2.0
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="opacity-70 group-hover:opacity-100 transition-opacity">
+                      <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </span>
+                  {/* Hover glow effect */}
+                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-white/[0.05]" />
+                </button>
               </Link>
             </div>
           </div>
@@ -213,15 +246,22 @@ export default function SeedancePromoFloor() {
               <MosaicTile src={mosaicImages[2]} className="aspect-video" />
               <MosaicTile src={mosaicImages[3]} className="aspect-video" />
             </div>
-            <div className="flex justify-end mt-3">
-              <Link
-                href={CTA_HREF}
-                className="inline-flex items-center gap-1 text-white/60 hover:text-white text-[13px] font-['Outfit',sans-serif] font-medium transition-colors"
-              >
-                View all of Seedance 2.0
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
+            <div className="flex justify-end mt-4">
+               <Link href={CTA_HREF} className="w-full">
+                 <button
+                  type="button"
+                  className="w-full relative z-10 pointer-events-auto backdrop-blur-[20px] border border-[rgba(255,255,255,0.08)] px-4 py-2.5 rounded-[8px] group overflow-hidden transition-all duration-300 active:scale-95 text-white/80 hover:text-white font-['Outfit',sans-serif] font-medium text-[13px]"
+                  style={{
+                    background: "linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%)"
+                  }}
+                >
+                  <span className="relative z-10 flex items-center justify-center gap-2">
+                    View all of Seedance 2.0
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </span>
+                </button>
               </Link>
             </div>
           </div>
