@@ -23,9 +23,9 @@ export default function TemplateCard({ image, title, aspectRatio, hideTitle }: T
   const ctaText = hideTitle ? "Generate" : "Use Template";
 
   return (
-    <div className="relative group cursor-pointer rounded-[12px] flex flex-col overflow-hidden h-full bg-transparent">
+    <div className="relative group cursor-pointer rounded-[8px] flex flex-col overflow-hidden h-full bg-transparent">
       {/* Image Frame */}
-      <div className={`relative w-full overflow-hidden ${aspectRatio ? aspectRatio : 'flex-grow'} rounded-[12px]`}>
+      <div className={`relative w-full overflow-hidden ${aspectRatio ? aspectRatio : 'flex-grow'} rounded-[8px]`}>
         <img
           src={image}
           alt={title}

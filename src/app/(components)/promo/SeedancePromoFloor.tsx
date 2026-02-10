@@ -114,13 +114,13 @@ function MosaicTile({
   };
 
   return (
-    <div className="relative group cursor-pointer rounded-[12px] flex flex-col overflow-hidden h-full bg-transparent">
+    <div className="relative group cursor-pointer rounded-[8px] flex flex-col overflow-hidden h-full">
       {/* Video Frame */}
-      <div className={`relative w-full overflow-hidden rounded-[12px] ${aspect || ''}`}>
+      <div className={`relative w-full overflow-hidden rounded-[8px] ${aspect || ''}`}>
         <video
           ref={videoRef}
           src={video}
-          className="w-full h-auto object-contain rounded-[12px]"
+          className="w-full h-full object-cover"
           loop
           muted
           playsInline
