@@ -59,31 +59,23 @@ function CountdownBlock({ value, label }: { value: string; label: string }) {
   return (
     <div className="flex flex-col items-center">
       <div 
-        className="w-[60px] h-[60px] md:w-[72px] md:h-[72px] rounded-[8px] flex items-center justify-center relative"
+        className="w-[60px] h-[60px] md:w-[72px] md:h-[72px] rounded-[8px] flex items-center justify-center relative overflow-hidden"
+        style={{ 
+          background: "linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%)",
+          boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.2)"
+        }}
       >
-        {/* Border Layer (fixed) */}
-        <div 
-          className="absolute inset-0 rounded-[8px] p-[1px] bg-gradient-to-b from-white/10 to-transparent pointer-events-none" 
-          style={{ mask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)", maskComposite: "exclude" }} 
-        />
-
-        {/* Background Layer (shifted down 3px) */}
-        <div 
-          className="absolute inset-0 top-[3px] rounded-[8px] pointer-events-none"
-          style={{ 
-            background: "linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%)",
-            boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.2)"
-          }}
-        />
+        {/* Border glow effect - reduced opacity */}
+        <div className="absolute inset-0 rounded-[8px] p-[1px] bg-gradient-to-b from-white/10 to-transparent pointer-events-none" style={{ mask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)", maskComposite: "exclude" }} />
         
-        {/* Default Inner Shadow (shifted down 3px) */}
-        <div className="absolute inset-0 top-[3px] pointer-events-none shadow-[inset_0px_1px_24px_6px_rgba(255,255,255,0.08)] rounded-[8px]" />
+        {/* Default Inner Shadow */}
+        <div className="absolute inset-0 pointer-events-none shadow-[inset_0px_1px_24px_6px_rgba(255,255,255,0.08)] rounded-[8px]" />
         
         {/* 
           Gradient Text
         */}
         <span 
-          className="relative z-10 top-[1.5px] font-['Outfit',sans-serif] font-bold text-[28px] md:text-[36px] leading-none tabular-nums bg-clip-text text-transparent"
+          className="relative z-10 font-['Outfit',sans-serif] font-bold text-[28px] md:text-[36px] leading-none tabular-nums bg-clip-text text-transparent"
           style={{
             backgroundImage: "linear-gradient(180deg, #FFFFFF 0%, rgba(255, 255, 255, 0.7) 100%)",
             textShadow: "0px 2px 10px rgba(0,0,0,0.2)"
@@ -299,7 +291,7 @@ export default function SeedancePromoFloor() {
             </div>
 
             {/* Primary CTA */}
-            <Link href={CTA_HREF} className="mt-1">
+            <Link href={CTA_HREF} className="mt-3">
               <button
                 type="button"
                 className="relative w-full max-w-[260px] h-[44px] rounded-[8px] text-white text-[14px] font-['Outfit',sans-serif] font-bold cursor-pointer overflow-hidden group transition-all duration-200 active:scale-[0.98]"
