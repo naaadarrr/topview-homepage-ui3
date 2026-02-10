@@ -245,23 +245,26 @@ export default function SeedancePromoFloor() {
         <div className="grid grid-cols-1 lg:grid-cols-[340px_1fr] xl:grid-cols-[380px_1fr]">
           {/* ── Left: promo card ───────────────────────────────────── */}
           <div className="flex flex-col justify-start gap-5 p-6 md:p-8 lg:p-10 h-full">
-            {/* Title */}
-            <h2 className="font-['Outfit',sans-serif] font-semibold text-[28px] md:text-[48px] leading-[1.1] tracking-tight drop-shadow-[0_0_30px_rgba(248,255,170,0.3)]">
-              <span
-                className="bg-clip-text text-transparent"
-                style={{
-                  backgroundImage: "radial-gradient(circle at 30% 50%, #F8FFAA 0%, #FFD699 70%, #FFB088 100%)"
-                }}
-              >
-                Seedance 2.0
-              </span>
-              <span className="block text-white">Unlimited</span>
-            </h2>
+            {/* Title & Subtitle Group */}
+            <div className="flex flex-col gap-3">
+              {/* Title */}
+              <h2 className="font-['Outfit',sans-serif] font-semibold text-[28px] md:text-[48px] leading-[1.1] tracking-tight drop-shadow-[0_0_30px_rgba(248,255,170,0.3)]">
+                <span
+                  className="bg-clip-text text-transparent"
+                  style={{
+                    backgroundImage: "radial-gradient(circle at 30% 50%, #F8FFAA 0%, #FFD699 70%, #FFB088 100%)"
+                  }}
+                >
+                  Seedance 2.0
+                </span>
+                <span className="block text-white">Unlimited</span>
+              </h2>
 
-            {/* Subtitle */}
-            <p className="text-white/50 text-[13px] md:text-[14px] font-['Outfit',sans-serif] leading-[20px] max-w-[280px]">
-              Explore Topview for stunning Seedance 2.0 creations
-            </p>
+              {/* Subtitle */}
+              <p className="text-white/50 text-[13px] md:text-[14px] font-['Outfit',sans-serif] leading-[20px] max-w-[280px]">
+                Explore Topview for stunning Seedance 2.0 creations
+              </p>
+            </div>
 
             {/* Countdown */}
             <div className="flex flex-col gap-2">
