@@ -237,7 +237,7 @@ export default function SeedancePromoFloor() {
               <span
                 className="bg-clip-text text-transparent"
                 style={{
-                  backgroundImage: "radial-gradient(78.59% 81.25% at 51.21% 50%, #FF5512 0%, #FF9DFF 80%, #FF6FFF 100%)"
+                  backgroundImage: "linear-gradient(90deg, #F8FFAA 0%, #FF9DFF 60%, #FF5512 100%)"
                 }}
               >
                 Seedance 2.0
