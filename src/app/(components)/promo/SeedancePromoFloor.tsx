@@ -59,17 +59,17 @@ function CountdownBlock({ value, label }: { value: string; label: string }) {
   return (
     <div className="flex flex-col items-center">
       <div 
-        className="w-[60px] h-[60px] md:w-[72px] md:h-[72px] rounded-[12px] flex items-center justify-center relative overflow-hidden"
+        className="w-[60px] h-[60px] md:w-[72px] md:h-[72px] rounded-[8px] flex items-center justify-center relative overflow-hidden"
         style={{ 
           background: "linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%)",
           boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.2)"
         }}
       >
-        {/* Border glow effect */}
-        <div className="absolute inset-0 rounded-[12px] p-[1px] bg-gradient-to-b from-white/20 to-transparent pointer-events-none" style={{ mask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)", maskComposite: "exclude" }} />
+        {/* Border glow effect - reduced opacity */}
+        <div className="absolute inset-0 rounded-[8px] p-[1px] bg-gradient-to-b from-white/10 to-transparent pointer-events-none" style={{ mask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)", maskComposite: "exclude" }} />
         
         {/* Default Inner Shadow */}
-        <div className="absolute inset-0 pointer-events-none shadow-[inset_0px_1px_24px_6px_rgba(255,255,255,0.08)] rounded-[12px]" />
+        <div className="absolute inset-0 pointer-events-none shadow-[inset_0px_1px_24px_6px_rgba(255,255,255,0.08)] rounded-[8px]" />
         
         {/* 
           Gradient Text
@@ -85,7 +85,7 @@ function CountdownBlock({ value, label }: { value: string; label: string }) {
           {value}
         </span>
       </div>
-      <span className="text-white/40 text-[12px] font-['Outfit',sans-serif] mt-2 uppercase tracking-widest font-medium">
+      <span className="text-white/40 text-[10px] font-['Outfit',sans-serif] mt-2 uppercase tracking-widest font-medium">
         {label}
       </span>
     </div>
@@ -250,7 +250,7 @@ export default function SeedancePromoFloor() {
               <span
                 className="bg-clip-text text-transparent"
                 style={{
-                  backgroundImage: "radial-gradient(circle at center, #F8FFAA 0%, #FFB088 100%)"
+                  backgroundImage: "radial-gradient(circle at 40% 50%, #F8FFAA 0%, #FFD699 60%, #FFB088 100%)"
                 }}
               >
                 Seedance 2.0
