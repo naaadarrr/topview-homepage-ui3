@@ -25,7 +25,6 @@ const mosaicTiles = [
 
 // ─── Countdown helpers ─────────────────────────────────────────────────────────
 interface TimeLeft {
-  days: number;
   hours: number;
   minutes: number;
   seconds: number;
@@ -33,21 +32,20 @@ interface TimeLeft {
 }
 
 /** 
- * Fake countdown: always expires at the start of the day after tomorrow
- * ensures the "Days" count is always 1.
+ * Fake countdown: always expires at the start of the next hour + fixed buffer
+ * to show Hours, Minutes, Seconds
  */
 function getFakeTimeLeft(): TimeLeft {
   const now = new Date();
-  // Target is the start of the day after tomorrow
-  const target = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 2, 0, 0, 0);
+  // Target: end of current day (23:59:59) to keep hours relevant
+  const target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59);
   const diff = target.getTime() - now.getTime();
   
   const seconds = Math.floor((diff / 1000) % 60);
   const minutes = Math.floor((diff / 1000 / 60) % 60);
-  const hours = Math.floor((diff / 1000 / 60 / 60) % 24);
-  const days = Math.floor(diff / 1000 / 60 / 60 / 24);
+  const hours = Math.floor((diff / 1000 / 60 / 60)); // Total hours left in day
   
-  return { days, hours, minutes, seconds, expired: false };
+  return { hours, minutes, seconds, expired: false };
 }
 
 function pad2(n: number) {
@@ -60,22 +58,34 @@ function pad2(n: number) {
 function CountdownBlock({ value, label }: { value: string; label: string }) {
   return (
     <div className="flex flex-col items-center">
-      <div className="w-[48px] h-[48px] md:w-[56px] md:h-[56px] rounded-[8px] border border-white/[0.03] bg-white/[0.04] flex items-center justify-center">
+      <div 
+        className="w-[60px] h-[60px] md:w-[72px] md:h-[72px] rounded-[12px] flex items-center justify-center relative overflow-hidden"
+        style={{ 
+          background: "linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%)",
+          boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.2)"
+        }}
+      >
+        {/* Border glow effect */}
+        <div className="absolute inset-0 rounded-[12px] p-[1px] bg-gradient-to-b from-white/20 to-transparent pointer-events-none" style={{ mask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)", maskComposite: "exclude" }} />
+        
+        {/* Default Inner Shadow */}
+        <div className="absolute inset-0 pointer-events-none shadow-[inset_0px_1px_24px_6px_rgba(255,255,255,0.08)] rounded-[12px]" />
+        
         {/* 
-          Gradient Text: white to transparent/grey
-          Use bg-clip-text with text-transparent
+          Gradient Text
         */}
         <span 
-          className="font-['Outfit',sans-serif] font-semibold text-[22px] md:text-[26px] leading-none tabular-nums bg-clip-text text-transparent"
+          className="relative z-10 font-['Outfit',sans-serif] font-bold text-[28px] md:text-[36px] leading-none tabular-nums bg-clip-text text-transparent"
           style={{
-            backgroundImage: "linear-gradient(180deg, #FFFFFF 0%, rgba(255, 255, 255, 0.4) 100%)"
+            backgroundImage: "linear-gradient(180deg, #FFFFFF 0%, rgba(255, 255, 255, 0.7) 100%)",
+            textShadow: "0px 2px 10px rgba(0,0,0,0.2)"
           }}
           suppressHydrationWarning
         >
           {value}
         </span>
       </div>
-      <span className="text-white/40 text-[10px] font-['Outfit',sans-serif] mt-1 uppercase tracking-wider">
+      <span className="text-white/40 text-[12px] font-['Outfit',sans-serif] mt-2 uppercase tracking-widest font-medium">
         {label}
       </span>
     </div>
@@ -85,8 +95,11 @@ function CountdownBlock({ value, label }: { value: string; label: string }) {
 /** Separator dot between countdown blocks */
 function CountdownSeparator() {
   return (
-    <div className="flex flex-col h-[48px] md:h-[56px] justify-center pb-1">
-      <span className="text-white/20 font-bold text-[20px]">:</span>
+    <div className="flex flex-col h-[60px] md:h-[72px] justify-center pb-1 px-1">
+      <div className="flex flex-col gap-3">
+        <div className="w-[4px] h-[4px] rounded-full bg-white/20" />
+        <div className="w-[4px] h-[4px] rounded-full bg-white/20" />
+      </div>
     </div>
   );
 }
@@ -233,7 +246,7 @@ export default function SeedancePromoFloor() {
           {/* ── Left: promo card ───────────────────────────────────── */}
           <div className="flex flex-col justify-start gap-5 p-6 md:p-8 lg:p-10 h-full">
             {/* Title */}
-            <h2 className="font-['Outfit',sans-serif] font-semibold text-[28px] md:text-[48px] leading-[1.1] tracking-tight">
+            <h2 className="font-['Outfit',sans-serif] font-semibold text-[28px] md:text-[48px] leading-[1.1] tracking-tight drop-shadow-[0_0_30px_rgba(248,255,170,0.3)]">
               <span
                 className="bg-clip-text text-transparent"
                 style={{
@@ -251,7 +264,7 @@ export default function SeedancePromoFloor() {
             </p>
 
             {/* Countdown */}
-            <div className="flex flex-col gap-1.5">
+            <div className="flex flex-col gap-2">
               <div className="flex items-center gap-1.5 text-white/50 text-[12px] font-['Outfit',sans-serif]">
                 <svg
                   width="14"
@@ -269,8 +282,6 @@ export default function SeedancePromoFloor() {
                 <span>{timeLeft.expired ? "Offer has ended" : "Limited Time Access"}</span>
               </div>
               <div className="flex items-start gap-1" suppressHydrationWarning>
-                <CountdownBlock value={mounted ? pad2(timeLeft.days) : "00"} label="Days" />
-                <CountdownSeparator />
                 <CountdownBlock value={mounted ? pad2(timeLeft.hours) : "00"} label="Hours" />
                 <CountdownSeparator />
                 <CountdownBlock value={mounted ? pad2(timeLeft.minutes) : "00"} label="Minutes" />
