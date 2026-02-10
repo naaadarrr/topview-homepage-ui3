@@ -65,11 +65,8 @@ function CountdownBlock({ value, label }: { value: string; label: string }) {
           boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.2)"
         }}
       >
-        {/* Border glow effect - with gap at top */}
-        <div className="absolute inset-0 rounded-[8px] p-[1px] bg-gradient-to-b from-white/10 to-transparent pointer-events-none" style={{ top: '1px', mask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)", maskComposite: "exclude" }} />
-        
-        {/* Top inner highlight for depth */}
-        <div className="absolute top-[1px] left-[1px] right-[1px] h-[1px] bg-white/5 rounded-t-[7px] pointer-events-none" />
+        {/* Border glow effect - with 3px gap at top */}
+        <div className="absolute inset-0 rounded-[8px] p-[1px] bg-gradient-to-b from-white/10 to-transparent pointer-events-none" style={{ top: '3px', mask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)", maskComposite: "exclude" }} />
         
         {/* Default Inner Shadow */}
         <div className="absolute inset-0 pointer-events-none shadow-[inset_0px_1px_24px_6px_rgba(255,255,255,0.08)] rounded-[8px]" />
