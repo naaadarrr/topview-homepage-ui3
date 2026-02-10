@@ -23,7 +23,7 @@ export default function TemplateCard({ image, title, aspectRatio, hideTitle }: T
   const ctaText = hideTitle ? "Generate" : "Use Template";
 
   return (
-    <div className="relative group cursor-pointer rounded-[8px] flex flex-col overflow-hidden h-full bg-transparent">
+    <div className="relative group cursor-pointer rounded-[8px] flex flex-col overflow-hidden">
       {/* Image Frame */}
       <div className={`relative w-full overflow-hidden ${aspectRatio ? aspectRatio : 'flex-grow'} rounded-[8px]`}>
         <img
@@ -32,8 +32,8 @@ export default function TemplateCard({ image, title, aspectRatio, hideTitle }: T
           className="w-full h-full object-cover"
         />
 
-        {/* Subtle overlay shadow */}
-        <div className="absolute inset-0 bg-white/10 pointer-events-none rounded-[inherit]" />
+        {/* Subtle overlay shadow removed */}
+        <div className="absolute inset-0 pointer-events-none rounded-[inherit]" />
 
         {/* Top Right Sound Icon & Gradient - Only visible on hover for Video Agent type */}
         {!hideTitle && (

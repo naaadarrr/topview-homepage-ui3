@@ -133,21 +133,21 @@ function MosaicTile({
   };
 
   return (
-    <div className="relative group cursor-pointer rounded-[8px] flex flex-col overflow-hidden h-full">
+    <div className="relative group cursor-pointer rounded-[8px] flex flex-col overflow-hidden">
       {/* Video Frame */}
       <div className={`relative w-full overflow-hidden rounded-[8px] ${aspect || ''}`}>
         <video
           ref={videoRef}
           src={video}
-          className="w-full h-full object-cover"
+          className="w-full h-auto block"
           loop
           muted
           playsInline
           autoPlay
         />
 
-        {/* Subtle overlay */}
-        <div className="absolute inset-0 bg-white/10 pointer-events-none rounded-[inherit]" />
+        {/* Subtle overlay removed */}
+        <div className="absolute inset-0 pointer-events-none rounded-[inherit]" />
 
         {/* Top Right Sound Icon & Gradient - visible on hover */}
         <div className="absolute top-0 left-0 right-0 h-[55px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20 pointer-events-none">
@@ -246,7 +246,7 @@ export default function SeedancePromoFloor() {
           {/* ── Left: promo card ───────────────────────────────────── */}
           <div className="flex flex-col justify-start p-6 md:p-8 lg:p-10 h-full">
             {/* 1. Title & Subtitle Group */}
-            <div className="flex flex-col gap-3 mb-[24px]">
+            <div className="flex flex-col gap-3 mb-[32px]">
               {/* Title */}
               <h2 className="font-['Outfit',sans-serif] font-semibold text-[28px] md:text-[48px] leading-[1.1] tracking-tight drop-shadow-[0_0_30px_rgba(248,255,170,0.3)]">
                 <span
@@ -267,7 +267,7 @@ export default function SeedancePromoFloor() {
             </div>
 
             {/* 2. Countdown Group */}
-            <div className="flex flex-col gap-2 mb-[48px]">
+            <div className="flex flex-col gap-2 mb-[36px]">
               <div className="flex items-center gap-1.5 text-white/50 text-[12px] font-['Outfit',sans-serif]">
                 <svg
                   width="14"
@@ -323,7 +323,7 @@ export default function SeedancePromoFloor() {
           <div className="hidden md:block p-6 md:p-8 lg:p-10 pl-0">
             <div className="relative w-full max-h-[850px] overflow-hidden">
               {/* CSS columns masonry */}
-              <div className="columns-1 sm:columns-2 lg:columns-4 xl:columns-5 gap-2 [column-fill:_balance]">
+              <div className="columns-2 lg:columns-3 xl:columns-4 2xl:columns-5 gap-2 [column-fill:_balance]">
                 {mosaicTiles.map((tile, idx) => (
                   <div key={idx} className="break-inside-avoid mb-2">
                     <MosaicTile video={tile.video} />
@@ -332,11 +332,11 @@ export default function SeedancePromoFloor() {
               </div>
 
               {/* View All Overlay */}
-              <div className="absolute bottom-0 left-0 right-0 h-[150px] flex items-end justify-center pb-8 pointer-events-none z-40">
+              <div className="absolute bottom-0 left-0 right-0 h-[120px] flex items-end justify-center pb-8 pointer-events-none z-40">
                 <div
                   className="absolute inset-0 w-full h-full pointer-events-none"
                   style={{
-                    background: "linear-gradient(180deg, transparent 0%, rgba(5, 5, 6, 1) 99%)"
+                    background: "linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.8) 100%)"
                   }}
                 />
                 <ViewAllButton />
@@ -347,7 +347,7 @@ export default function SeedancePromoFloor() {
           {/* ── Mobile: waterfall 2-col ──────────── */}
           <div className="md:hidden p-6 pt-0">
             <div className="relative max-h-[450px] overflow-hidden">
-              <div className="columns-2 gap-2 [column-fill:_balance]">
+              <div className="columns-1 sm:columns-2 gap-2 [column-fill:_balance]">
                 {mosaicTiles.slice(0, 6).map((tile, idx) => (
                   <div key={idx} className="break-inside-avoid mb-2">
                     <MosaicTile video={tile.video} />
@@ -356,11 +356,11 @@ export default function SeedancePromoFloor() {
               </div>
 
               {/* View All Overlay — mobile */}
-              <div className="absolute bottom-0 left-0 right-0 h-[120px] flex items-end justify-center pb-6 pointer-events-none z-40">
+              <div className="absolute bottom-0 left-0 right-0 h-[100px] flex items-end justify-center pb-6 pointer-events-none z-40">
                 <div
                   className="absolute inset-0 w-full h-full pointer-events-none"
                   style={{
-                    background: "linear-gradient(180deg, transparent 0%, rgba(5, 5, 6, 1) 99%)"
+                    background: "linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.8) 100%)"
                   }}
                 />
                 <ViewAllButton />
