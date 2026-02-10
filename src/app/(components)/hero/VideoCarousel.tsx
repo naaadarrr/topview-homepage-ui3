@@ -2,46 +2,46 @@
 import React from "react";
 import BannerCard from "./BannerCard";
 
-const imgFigure = "/hero/Figure.png";
-const imgFigure1 = "/hero/Figure-1.png";
-const imgFigure2 = "/hero/Figure-2.png";
-const imgFigure3 = "/hero/Figure-3.png";
-
 const carouselItems = [
   {
     title: "Video Clone Agent",
     description: "Clone top competitor video ads as your own",
-    image: imgFigure,
+    image: "/hero/banner-1.jpg",
   },
   {
     title: "Holiday Sale",
     description: "Clone top competitor video ads as your own",
-    image: imgFigure1,
+    image: "/hero/banner-2.jpg",
   },
   {
     title: "VEO 4",
     description: "Clone top competitor video ads as your own",
-    image: imgFigure2,
+    image: "/hero/banner-3.jpg",
   },
   {
     title: "SORA 2",
     description: "Clone top competitor video ads as your own",
-    image: imgFigure3,
+    image: "/hero/banner-4.jpg",
   },
   {
-    title: "SORA 2",
+    title: "AI Video Tools",
     description: "Clone top competitor video ads as your own",
-    image: imgFigure3,
+    image: "/hero/banner-5.jpg",
   },
   {
-    title: "SORA 2",
+    title: "Creative Studio",
     description: "Clone top competitor video ads as your own",
-    image: imgFigure3,
+    image: "/hero/banner-6.jpg",
   },
   {
-    title: "SORA 2",
+    title: "Marketing Suite",
     description: "Clone top competitor video ads as your own",
-    image: imgFigure3,
+    image: "/hero/banner-7.jpg",
+  },
+  {
+    title: "Brand Tools",
+    description: "Clone top competitor video ads as your own",
+    image: "/hero/banner-8.jpg",
   },
 ];
 

@@ -220,7 +220,7 @@ export default function SeedancePromoFloor() {
       <div 
         className="relative w-full rounded-[16px] overflow-hidden"
         style={{
-          background: "linear-gradient(135deg, #232326 0%, rgba(0,0,0,0) 70%, transparent 100%)"
+          background: "linear-gradient(150deg, #232326 0%, rgba(0,0,0,0) 70%, transparent 100%)"
         }}
       >
         {/* Desktop: side-by-side | Mobile: stacked */}
