@@ -305,7 +305,7 @@ export default function SeedancePromoFloor() {
           <div className="hidden md:block p-6 md:p-8 lg:p-10 pl-0">
             <div className="relative w-full max-h-[850px] overflow-hidden">
               {/* CSS columns masonry */}
-              <div className="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-2 [column-fill:_balance]">
+              <div className="columns-1 sm:columns-2 lg:columns-4 xl:columns-5 gap-2 [column-fill:_balance]">
                 {mosaicTiles.map((tile, idx) => (
                   <div key={idx} className="break-inside-avoid mb-2">
                     <MosaicTile video={tile.video} />
