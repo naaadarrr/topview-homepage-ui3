@@ -244,9 +244,9 @@ export default function SeedancePromoFloor() {
         {/* Desktop: side-by-side | Mobile: stacked */}
         <div className="grid grid-cols-1 lg:grid-cols-[340px_1fr] xl:grid-cols-[380px_1fr]">
           {/* ── Left: promo card ───────────────────────────────────── */}
-          <div className="flex flex-col justify-start gap-[32px] p-6 md:p-8 lg:p-10 h-full">
+          <div className="flex flex-col justify-start p-6 md:p-8 lg:p-10 h-full">
             {/* 1. Title & Subtitle Group */}
-            <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-3 mb-[24px]">
               {/* Title */}
               <h2 className="font-['Outfit',sans-serif] font-semibold text-[28px] md:text-[48px] leading-[1.1] tracking-tight drop-shadow-[0_0_30px_rgba(248,255,170,0.3)]">
                 <span
@@ -267,7 +267,7 @@ export default function SeedancePromoFloor() {
             </div>
 
             {/* 2. Countdown Group */}
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-2 mb-[48px]">
               <div className="flex items-center gap-1.5 text-white/50 text-[12px] font-['Outfit',sans-serif]">
                 <svg
                   width="14"
