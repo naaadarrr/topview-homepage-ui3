@@ -230,14 +230,25 @@ export default function SeedancePromoFloor() {
           <div className="flex flex-col justify-start gap-5 p-6 md:p-8 lg:p-10 h-full">
             {/* Title */}
             <h2 className="font-['Outfit',sans-serif] font-semibold text-[28px] md:text-[48px] leading-[1.1] tracking-tight">
-              <span
-                className="bg-clip-text text-transparent"
-                style={{
-                  backgroundImage: "linear-gradient(90deg, #7881FF 0%, #C1C5FF 100%)"
-                }}
-              >
-                Seedance 2.0
-              </span>
+              <div className="flex items-center gap-3 flex-wrap">
+                <span
+                  className="bg-clip-text text-transparent"
+                  style={{
+                    backgroundImage: "linear-gradient(90deg, #7881FF 0%, #C1C5FF 100%)"
+                  }}
+                >
+                  Seedance 2.0
+                </span>
+                <span 
+                  className="flex items-center justify-center px-2.5 py-0.5 rounded-[6px] text-white text-[14px] md:text-[18px] font-bold tracking-wide uppercase"
+                  style={{
+                    background: "linear-gradient(90deg, #3643FF 0%, #5E69FF 100%)",
+                    transform: "translateY(-2px)" // Optical alignment
+                  }}
+                >
+                  NEW
+                </span>
+              </div>
               <span className="block text-white">Unlimited</span>
             </h2>
 
