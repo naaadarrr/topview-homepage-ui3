@@ -9,24 +9,20 @@ const PROMO_END_ISO = "2026-02-21T07:59:59Z"; // equivalent to 2026-02-20 23:59:
 
 const CTA_HREF = "/make/ai-video-generator";
 
-// Placeholder mosaic tiles — varied aspect ratios for waterfall layout
-// (Matches the format used in TemplateSection's defaultTemplates)
+// Seedance video tiles — varied aspect ratios for waterfall layout
 const mosaicTiles = [
-  { image: "/templates/template-0.png", aspect: "aspect-[360/556]" },
-  { image: "/templates/template-1.png", aspect: "aspect-[360/494]" },
-  { image: "/templates/template-2.png", aspect: "aspect-[360/274]" },
-  { image: "/templates/template-3.png", aspect: "aspect-[360/494]" },
-  { image: "/templates/template-4.png", aspect: "aspect-[360/493]" },
-  { image: "/templates/template-5.png", aspect: "aspect-[360/494]" },
-  { image: "/templates/template-6.png", aspect: "aspect-[360/279]" },
-  { image: "/templates/template-7.png", aspect: "aspect-[360/278]" },
-  { image: "/templates/template-8.png", aspect: "aspect-[360/494]" },
-  { image: "/templates/template-9.png", aspect: "aspect-[360/208]" },
-  { image: "/templates/template-10.png", aspect: "aspect-[360/494]" },
-  { image: "/templates/template-11.png", aspect: "aspect-[360/563]" },
-  { image: "/templates/template-12.png", aspect: "aspect-[360/494]" },
-  { image: "/templates/template-13.png", aspect: "aspect-[360/494]" },
-  { image: "/templates/template-14.png", aspect: "aspect-[360/492]" },
+  { video: "/templates/seedance/seedance-1.mp4", aspect: "aspect-[360/640]" },
+  { video: "/templates/seedance/seedance-2.mp4", aspect: "aspect-[360/640]" },
+  { video: "/templates/seedance/seedance-3.mp4", aspect: "aspect-[360/640]" },
+  { video: "/templates/seedance/seedance-4.mp4", aspect: "aspect-[360/640]" },
+  { video: "/templates/seedance/seedance-5.mp4", aspect: "aspect-[360/640]" },
+  { video: "/templates/seedance/seedance-6.mp4", aspect: "aspect-[360/640]" },
+  { video: "/templates/seedance/seedance-7.mp4", aspect: "aspect-[360/640]" },
+  { video: "/templates/seedance/seedance-8.mp4", aspect: "aspect-[360/640]" },
+  { video: "/templates/seedance/seedance-9.mp4", aspect: "aspect-[360/640]" },
+  { video: "/templates/seedance/seedance-10.mp4", aspect: "aspect-[360/640]" },
+  { video: "/templates/seedance/seedance-11.mp4", aspect: "aspect-[360/640]" },
+  { video: "/templates/seedance/seedance-12.mp4", aspect: "aspect-[360/640]" },
 ];
 
 // ─── Countdown helpers ─────────────────────────────────────────────────────────
@@ -89,27 +85,68 @@ function CountdownSeparator() {
   );
 }
 
-/** Mosaic tile — matches TemplateCard structure */
+/** Sound icon component */
+const SoundIcon = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M11 5L6 9H2V15H6L11 19V5Z" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M23 9L17 15" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M17 9L23 15" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+/** Mosaic tile — video with sound toggle */
 function MosaicTile({
-  image,
+  video,
   aspect,
 }: {
-  image: string;
+  video: string;
   aspect: string;
 }) {
+  const videoRef = React.useRef<HTMLVideoElement>(null);
+  const [isMuted, setIsMuted] = React.useState(true);
+
+  const toggleMute = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (videoRef.current) {
+      videoRef.current.muted = !videoRef.current.muted;
+      setIsMuted(videoRef.current.muted);
+    }
+  };
+
   return (
     <div className="relative group cursor-pointer rounded-[12px] flex flex-col overflow-hidden h-full bg-transparent">
-      {/* Image Frame */}
+      {/* Video Frame */}
       <div className={`relative w-full overflow-hidden ${aspect} rounded-[12px]`}>
-        <img
-          src={image}
-          alt=""
+        <video
+          ref={videoRef}
+          src={video}
           className="w-full h-full object-cover"
-          loading="lazy"
+          loop
+          muted
+          playsInline
+          autoPlay
         />
 
         {/* Subtle overlay */}
         <div className="absolute inset-0 bg-white/10 pointer-events-none rounded-[inherit]" />
+
+        {/* Top Right Sound Icon & Gradient - visible on hover */}
+        <div className="absolute top-0 left-0 right-0 h-[55px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20 pointer-events-none">
+          {/* Gradient Mask */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[rgba(0,0,0,0.24)] to-transparent" />
+
+          {/* Sound Button */}
+          <div className="absolute top-2 right-2 pointer-events-auto">
+            <button
+              onClick={toggleMute}
+              className="w-8 h-8 rounded-full bg-[rgba(255,255,255,0.08)] backdrop-blur backdrop-filter flex items-center justify-center relative overflow-hidden group/sound"
+            >
+              <SoundIcon />
+              <div className="absolute inset-0 pointer-events-none shadow-[inset_0px_1px_24px_6px_rgba(255,255,255,0.16)]" />
+              <div className="absolute inset-0 pointer-events-none opacity-0 group-hover/sound:opacity-100 shadow-[inset_0px_0px_12px_0px_rgba(241,201,255,0.2),inset_0px_1px_8px_0px_rgba(255,255,255,0.12)] transition-opacity" />
+            </button>
+          </div>
+        </div>
 
         {/* Hover: bottom gradient + CTA */}
         <div className="absolute bottom-0 left-0 right-0 h-[64px] z-20 pointer-events-none bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 ease-out" />
@@ -118,7 +155,7 @@ function MosaicTile({
             type="button"
             className="w-full h-[32px] rounded-[999px] bg-white text-black text-[12px] font-medium flex items-center justify-center cursor-pointer transition-all duration-200 hover:bg-[#E5E5E5] active:scale-[0.98]"
           >
-            Use Template
+            Try now
           </button>
         </div>
       </div>
@@ -270,7 +307,7 @@ export default function SeedancePromoFloor() {
               <div className="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-2 [column-fill:_balance]">
                 {mosaicTiles.map((tile, idx) => (
                   <div key={idx} className="break-inside-avoid mb-2">
-                    <MosaicTile image={tile.image} aspect={tile.aspect} />
+                    <MosaicTile video={tile.video} aspect={tile.aspect} />
                   </div>
                 ))}
               </div>
@@ -294,7 +331,7 @@ export default function SeedancePromoFloor() {
               <div className="columns-2 gap-2 [column-fill:_balance]">
                 {mosaicTiles.slice(0, 6).map((tile, idx) => (
                   <div key={idx} className="break-inside-avoid mb-2">
-                    <MosaicTile image={tile.image} aspect={tile.aspect} />
+                    <MosaicTile video={tile.video} aspect={tile.aspect} />
                   </div>
                 ))}
               </div>
