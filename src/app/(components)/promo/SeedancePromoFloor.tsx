@@ -244,7 +244,7 @@ export default function SeedancePromoFloor() {
         {/* Desktop: side-by-side | Mobile: stacked */}
         <div className="grid grid-cols-1 lg:grid-cols-[340px_1fr] xl:grid-cols-[380px_1fr]">
           {/* ── Left: promo card ───────────────────────────────────── */}
-          <div className="flex flex-col justify-start gap-[24px] p-6 md:p-8 lg:p-10 h-full">
+          <div className="flex flex-col justify-start gap-[32px] p-6 md:p-8 lg:p-10 h-full">
             {/* 1. Title & Subtitle Group */}
             <div className="flex flex-col gap-3">
               {/* Title */}
