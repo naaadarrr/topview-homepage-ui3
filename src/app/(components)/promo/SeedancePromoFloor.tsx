@@ -244,8 +244,8 @@ export default function SeedancePromoFloor() {
         {/* Desktop: side-by-side | Mobile: stacked */}
         <div className="grid grid-cols-1 lg:grid-cols-[340px_1fr] xl:grid-cols-[380px_1fr]">
           {/* ── Left: promo card ───────────────────────────────────── */}
-          <div className="flex flex-col justify-start gap-5 p-6 md:p-8 lg:p-10 h-full">
-            {/* Title & Subtitle Group */}
+          <div className="flex flex-col justify-start gap-[24px] p-6 md:p-8 lg:p-10 h-full">
+            {/* 1. Title & Subtitle Group */}
             <div className="flex flex-col gap-3">
               {/* Title */}
               <h2 className="font-['Outfit',sans-serif] font-semibold text-[28px] md:text-[48px] leading-[1.1] tracking-tight drop-shadow-[0_0_30px_rgba(248,255,170,0.3)]">
@@ -266,7 +266,7 @@ export default function SeedancePromoFloor() {
               </p>
             </div>
 
-            {/* Countdown */}
+            {/* 2. Countdown Group */}
             <div className="flex flex-col gap-2">
               <div className="flex items-center gap-1.5 text-white/50 text-[12px] font-['Outfit',sans-serif]">
                 <svg
@@ -293,8 +293,8 @@ export default function SeedancePromoFloor() {
               </div>
             </div>
 
-            {/* Primary CTA */}
-            <Link href={CTA_HREF} className="mt-3">
+            {/* 3. Primary CTA Group */}
+            <Link href={CTA_HREF} className="block">
               <button
                 type="button"
                 className="relative w-full max-w-[260px] h-[44px] rounded-[8px] text-white text-[14px] font-['Outfit',sans-serif] font-bold cursor-pointer overflow-hidden group transition-all duration-200 active:scale-[0.98]"
