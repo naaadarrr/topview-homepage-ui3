@@ -7,22 +7,22 @@ import Link from "next/link";
 /** Promotion end time — 2026-02-20 23:59:59 America/Los_Angeles (UTC-8 in Feb) */
 const PROMO_END_ISO = "2026-02-21T07:59:59Z"; // equivalent to 2026-02-20 23:59:59 PST
 
-const CTA_HREF = "/make/ai-video-generator";
+const CTA_HREF = "https://www.topview.ai/seedance-2";
 
-// Seedance video tiles — varied aspect ratios for waterfall layout
+// Seedance video tiles — using video natural aspect ratio
 const mosaicTiles = [
-  { video: "/templates/seedance/seedance-1.mp4", aspect: "aspect-[360/640]" },
-  { video: "/templates/seedance/seedance-2.mp4", aspect: "aspect-[360/640]" },
-  { video: "/templates/seedance/seedance-3.mp4", aspect: "aspect-[360/640]" },
-  { video: "/templates/seedance/seedance-4.mp4", aspect: "aspect-[360/640]" },
-  { video: "/templates/seedance/seedance-5.mp4", aspect: "aspect-[360/640]" },
-  { video: "/templates/seedance/seedance-6.mp4", aspect: "aspect-[360/640]" },
-  { video: "/templates/seedance/seedance-7.mp4", aspect: "aspect-[360/640]" },
-  { video: "/templates/seedance/seedance-8.mp4", aspect: "aspect-[360/640]" },
-  { video: "/templates/seedance/seedance-9.mp4", aspect: "aspect-[360/640]" },
-  { video: "/templates/seedance/seedance-10.mp4", aspect: "aspect-[360/640]" },
-  { video: "/templates/seedance/seedance-11.mp4", aspect: "aspect-[360/640]" },
-  { video: "/templates/seedance/seedance-12.mp4", aspect: "aspect-[360/640]" },
+  { video: "/templates/seedance/seedance-1.mp4" },
+  { video: "/templates/seedance/seedance-2.mp4" },
+  { video: "/templates/seedance/seedance-3.mp4" },
+  { video: "/templates/seedance/seedance-4.mp4" },
+  { video: "/templates/seedance/seedance-5.mp4" },
+  { video: "/templates/seedance/seedance-6.mp4" },
+  { video: "/templates/seedance/seedance-7.mp4" },
+  { video: "/templates/seedance/seedance-8.mp4" },
+  { video: "/templates/seedance/seedance-9.mp4" },
+  { video: "/templates/seedance/seedance-10.mp4" },
+  { video: "/templates/seedance/seedance-11.mp4" },
+  { video: "/templates/seedance/seedance-12.mp4" },
 ];
 
 // ─── Countdown helpers ─────────────────────────────────────────────────────────
@@ -100,7 +100,7 @@ function MosaicTile({
   aspect,
 }: {
   video: string;
-  aspect: string;
+  aspect?: string;
 }) {
   const videoRef = React.useRef<HTMLVideoElement>(null);
   const [isMuted, setIsMuted] = React.useState(true);
@@ -116,11 +116,11 @@ function MosaicTile({
   return (
     <div className="relative group cursor-pointer rounded-[12px] flex flex-col overflow-hidden h-full bg-transparent">
       {/* Video Frame */}
-      <div className={`relative w-full overflow-hidden ${aspect} rounded-[12px]`}>
+      <div className={`relative w-full overflow-hidden rounded-[12px] ${aspect || ''}`}>
         <video
           ref={videoRef}
           src={video}
-          className="w-full h-full object-cover"
+          className="w-full h-auto object-contain rounded-[12px]"
           loop
           muted
           playsInline
@@ -139,7 +139,7 @@ function MosaicTile({
           <div className="absolute top-2 right-2 pointer-events-auto">
             <button
               onClick={toggleMute}
-              className="w-8 h-8 rounded-full bg-[rgba(255,255,255,0.08)] backdrop-blur backdrop-filter flex items-center justify-center relative overflow-hidden group/sound"
+              className="w-8 h-8 rounded-full bg-[rgba(0,0,0,0.5)] backdrop-blur backdrop-filter flex items-center justify-center relative overflow-hidden group/sound"
             >
               <SoundIcon />
               <div className="absolute inset-0 pointer-events-none shadow-[inset_0px_1px_24px_6px_rgba(255,255,255,0.16)]" />
@@ -307,7 +307,7 @@ export default function SeedancePromoFloor() {
               <div className="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-2 [column-fill:_balance]">
                 {mosaicTiles.map((tile, idx) => (
                   <div key={idx} className="break-inside-avoid mb-2">
-                    <MosaicTile video={tile.video} aspect={tile.aspect} />
+                    <MosaicTile video={tile.video} />
                   </div>
                 ))}
               </div>
@@ -331,7 +331,7 @@ export default function SeedancePromoFloor() {
               <div className="columns-2 gap-2 [column-fill:_balance]">
                 {mosaicTiles.slice(0, 6).map((tile, idx) => (
                   <div key={idx} className="break-inside-avoid mb-2">
-                    <MosaicTile video={tile.video} aspect={tile.aspect} />
+                    <MosaicTile video={tile.video} />
                   </div>
                 ))}
               </div>

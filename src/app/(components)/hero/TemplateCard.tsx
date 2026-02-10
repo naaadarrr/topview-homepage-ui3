@@ -43,7 +43,7 @@ export default function TemplateCard({ image, title, aspectRatio, hideTitle }: T
 
             {/* Sound Button */}
             <div className="absolute top-2 right-2 pointer-events-auto">
-              <div className="w-8 h-8 rounded-full bg-[rgba(255,255,255,0.08)] backdrop-blur backdrop-filter flex items-center justify-center relative overflow-hidden group/sound">
+              <div className="w-8 h-8 rounded-full bg-[rgba(0,0,0,0.5)] backdrop-blur backdrop-filter flex items-center justify-center relative overflow-hidden group/sound">
                 <SoundIcon />
                 <div className="absolute inset-0 pointer-events-none shadow-[inset_0px_1px_24px_6px_rgba(255,255,255,0.16)]" />
                 <div className="absolute inset-0 pointer-events-none opacity-0 group-hover/sound:opacity-100 shadow-[inset_0px_0px_12px_0px_rgba(241,201,255,0.2),inset_0px_1px_8px_0px_rgba(255,255,255,0.12)] transition-opacity" />
