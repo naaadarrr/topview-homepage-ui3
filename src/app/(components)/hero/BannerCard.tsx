@@ -38,7 +38,7 @@ export default function BannerCard({
             {/* Bottom Content Area */}
             <div className="w-full flex items-center justify-between px-[12px] pt-0 pb-[12px] mt-[12px]">
                 <div className="flex flex-col gap-[2px] items-start">
-                    <h3 className={`font-['Outfit',sans-serif] font-bold ${isSmall ? 'text-[16px]' : 'text-[24px]'} text-[#f7f7f8] leading-tight`}>
+                    <h3 className={`font-['Outfit',sans-serif] font-bold text-[16px] text-[#f7f7f8] leading-tight`}>
                         {title}
                     </h3>
                     <p className={`font-['Outfit',sans-serif] font-medium ${isSmall ? 'text-[12px]' : 'text-[14px]'} text-[rgba(255,255,255,0.48)] leading-normal mt-0.5`}>

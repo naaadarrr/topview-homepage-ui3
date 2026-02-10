@@ -240,10 +240,10 @@ export default function SeedancePromoFloor() {
                   Seedance 2.0
                 </span>
                 <span 
-                  className="flex items-center justify-center px-2.5 py-0.5 rounded-[6px] text-white text-[14px] md:text-[18px] font-bold tracking-wide uppercase"
+                  className="flex items-center justify-center px-2 py-0.5 rounded-[4px] text-white text-[14px] md:text-[16px] font-bold tracking-tight uppercase"
                   style={{
-                    background: "linear-gradient(90deg, #3643FF 0%, #5E69FF 100%)",
-                    transform: "translateY(-2px)" // Optical alignment
+                    backgroundColor: "#7881FF",
+                    transform: "translateY(-2px)"
                   }}
                 >
                   NEW
