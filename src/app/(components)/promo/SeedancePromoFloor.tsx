@@ -229,7 +229,7 @@ export default function SeedancePromoFloor() {
           {/* ── Left: promo card ───────────────────────────────────── */}
           <div className="flex flex-col justify-start gap-5 p-6 md:p-8 lg:p-10 h-full">
             {/* Title */}
-            <h2 className="font-['Outfit',sans-serif] font-semibold text-[28px] md:text-[36px] leading-[1.15] tracking-tight">
+            <h2 className="font-['Outfit',sans-serif] font-semibold text-[28px] md:text-[48px] leading-[1.1] tracking-tight">
               <span
                 className="bg-clip-text text-transparent"
                 style={{
