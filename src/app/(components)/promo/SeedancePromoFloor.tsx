@@ -4,9 +4,6 @@ import React, { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 
 // ─── Config ────────────────────────────────────────────────────────────────────
-/** Promotion end time — 2026-02-20 23:59:59 America/Los_Angeles (UTC-8 in Feb) */
-const PROMO_END_ISO = "2026-02-21T07:59:59Z"; // equivalent to 2026-02-20 23:59:59 PST
-
 const CTA_HREF = "https://www.topview.ai/seedance-2";
 
 // Seedance video tiles — using video natural aspect ratio
@@ -35,13 +32,21 @@ interface TimeLeft {
   expired: boolean;
 }
 
-function calcTimeLeft(endMs: number): TimeLeft {
-  const diff = endMs - Date.now();
-  if (diff <= 0) return { days: 0, hours: 0, minutes: 0, seconds: 0, expired: true };
+/** 
+ * Fake countdown: always expires at the start of the day after tomorrow
+ * ensures the "Days" count is always 1.
+ */
+function getFakeTimeLeft(): TimeLeft {
+  const now = new Date();
+  // Target is the start of the day after tomorrow
+  const target = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 2, 0, 0, 0);
+  const diff = target.getTime() - now.getTime();
+  
   const seconds = Math.floor((diff / 1000) % 60);
   const minutes = Math.floor((diff / 1000 / 60) % 60);
   const hours = Math.floor((diff / 1000 / 60 / 60) % 24);
   const days = Math.floor(diff / 1000 / 60 / 60 / 24);
+  
   return { days, hours, minutes, seconds, expired: false };
 }
 
@@ -196,13 +201,12 @@ function ViewAllButton() {
 
 // ─── Main component ────────────────────────────────────────────────────────────
 export default function SeedancePromoFloor() {
-  const endMs = new Date(PROMO_END_ISO).getTime();
-  const [timeLeft, setTimeLeft] = useState<TimeLeft>(() => calcTimeLeft(endMs));
+  const [timeLeft, setTimeLeft] = useState<TimeLeft>(() => getFakeTimeLeft());
   const [mounted, setMounted] = useState(false);
 
   const tick = useCallback(() => {
-    setTimeLeft(calcTimeLeft(endMs));
-  }, [endMs]);
+    setTimeLeft(getFakeTimeLeft());
+  }, []);
 
   useEffect(() => {
     setMounted(true); // Mark as mounted to prevent hydration mismatch
