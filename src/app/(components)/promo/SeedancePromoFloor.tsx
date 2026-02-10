@@ -23,6 +23,7 @@ const mosaicTiles = [
   { video: "/templates/seedance/seedance-10.mp4" },
   { video: "/templates/seedance/seedance-11.mp4" },
   { video: "/templates/seedance/seedance-12.mp4" },
+  { video: "/templates/seedance/seedance-13.mp4" },
 ];
 
 // ─── Countdown helpers ─────────────────────────────────────────────────────────
