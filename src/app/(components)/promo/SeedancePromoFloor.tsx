@@ -243,7 +243,7 @@ export default function SeedancePromoFloor() {
 
             {/* Subtitle */}
             <p className="text-white/50 text-[13px] md:text-[14px] font-['Outfit',sans-serif] leading-[20px] max-w-[280px]">
-              Explore Topview gallery for stunning Seedance 2.0 creations
+              Explore Topview for stunning Seedance 2.0 creations
             </p>
 
             {/* Countdown */}
