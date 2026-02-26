@@ -104,10 +104,10 @@ export default function NavbarMobile({
             ) : (
               <>
                 <Image
-                  w="146px"
-                  h="26px"
-                  pl="1rem"
-                  src="https://d1735p3aqhycef.cloudfront.net/official-website/public/tools/topview_logo.png"
+                  w="32px"
+                  h="32px"
+                  pl="0rem"
+                  src="/tools/topview_logo_new.svg"
                   alt="Topview AI logo"
                 />
                 {/* <TopView />

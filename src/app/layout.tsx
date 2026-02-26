@@ -17,6 +17,10 @@ import {
 // import CustomScripts from "./components/CustomScripts";
 // import GTMNoscript from "./components/GTMNoscript";
 
+export const metadata = {
+  icons: [{ rel: "icon", url: "/favicon.ico" }],
+};
+
 // const inter = Inter({
 //   subsets: ["latin"],
 //   variable: "--font-sans",

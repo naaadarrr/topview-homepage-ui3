@@ -17,7 +17,6 @@ export const metadata = {
     "Topview is an online AI video editor that turns your links or media assets into viral videos in one click, empowered by Youtube & Tiktok & Facebook ads library, best editor to create, edit, and enhance videos using AI.",
   keywords:
     "free AI video editor, AI video editor, best AI video editor, AI video editor online, Online AI video editor free, AI editor video, video editor AI, free AI video generator, AI video generator, best AI video generator, AI video generator online, Online AI video generator free, AI editor generator,  video generator AI.",
-  icons: [{ rel: "icon", url: "/favicon.ico" }],
 };
 
 export default async function Home() {

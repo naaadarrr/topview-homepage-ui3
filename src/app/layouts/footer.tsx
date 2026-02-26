@@ -5,10 +5,10 @@ import Link from "next/link";
 import LanguageModal from "../(components)/footer/LanguageModal";
 
 const imgFooterAccent = "/images/bgFooter.png"; // Reusing bgFooter or keep as is if not used
-const imgLogoText = "/branding/topview_logo.png";
-const imgLogoIcon = "/branding/topview_logo.png";
-const imgLine = "/branding/topview_logo.png"; // Placeholder
-const imgLogoBig = "/branding/topview_logo.png";
+const imgLogoText = "/tools/topview_logo_new.svg";
+const imgLogoIcon = "/tools/topview_logo_new.svg";
+const imgLine = "/tools/topview_logo_new.svg"; // Placeholder
+const imgLogoBig = "/tools/topview_logo_new.svg";
 const imgLangFlag = "/icons/language.svg";
 const imgChevronDown = "/icons/dropdown-icon-copy.svg";
 
@@ -104,9 +104,9 @@ export default function Footer() {
             <div className="flex items-start gap-20">
               {/* Logo - Updated to use stable Cloudfront source */}
               <div className="flex items-center gap-2 pt-1">
-                <div className="relative w-[132px] h-[26px]">
+                <div className="relative w-[32px] h-[32px]">
                   <img
-                    src="/branding/topview_logo.png"
+                    src={imgLogoText}
                     alt="TopView"
                     className="block w-full h-auto"
                   />

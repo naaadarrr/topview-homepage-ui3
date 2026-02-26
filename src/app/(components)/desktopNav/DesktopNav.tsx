@@ -127,11 +127,11 @@ export default function DesktopNav() {
                 className="flex items-center gap-2 cursor-pointer"
                 onClick={() => router.push("/")}
             >
-                <div className="relative w-[132px] h-[26px]">
+                <div className="relative w-[32px] h-[32px]">
                     <img
                         alt="TopView"
                         className="block w-full h-auto"
-                        src="https://d1735p3aqhycef.cloudfront.net/official-website/public/tools/topview_logo.png"
+                        src="/tools/topview_logo_new.svg"
                     />
                 </div>
             </div>

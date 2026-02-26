@@ -5,10 +5,10 @@ import { Box, HStack, Image } from "@chakra-ui/react";
 
 export default function BrandLogo() {
   return (
-    <Box w="146px" h="26px">
+    <Box w="32px" h="32px">
       <HStack>
         <Image
-          src={`${prefixedCsr}/tools/topview_logo.png`}
+          src="/tools/topview_logo_new.svg"
           alt="Topview AI logo"
         />
       </HStack>
